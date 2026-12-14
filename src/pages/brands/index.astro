@@ -1,0 +1,224 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandMonogram from '../../components/BrandMonogram.astro';
+import { BRANDS } from '../../data/brands';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: 'https://airportclash.blog/' },
+      { '@type': 'ListItem', position: 2, name: '12家机场品牌资料库', item: 'https://airportclash.blog/brands/' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: '2026-2027 机场clash 收录品牌档案目录',
+    itemListElement: BRANDS.map((b, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: `${b.name} (${b.englishName})`,
+      url: `https://airportclash.blog/brands/${b.slug}/`,
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="12家机场品牌资料库与深度评测档案 | 机场clash"
+  description="汇总边缘节点、极连云、光年梯等 12 家收录机场品牌的线路架构、套餐周期、协议支持、Clash 兼容性与注册入口。"
+  jsonLd={jsonLd}
+>
+  <section class="section-block">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <span>12家品牌资料库</span>
+      </nav>
+
+      <div class="section-header">
+        <h1 class="section-title">12 家机场品牌资料库与评测档案</h1>
+        <p class="section-desc">
+          以下按收录顺序展示 12 家机场品牌档案。<strong>边缘节点（EdgeNova）</strong>为全站唯一重点商业主推品牌；所有可核验字段均标注核验时间，未公开或实时变动字段明确标注「待核实」，绝不伪造测速评分。
+        </p>
+      </div>
+
+      <div class="brands-grid">
+        {BRANDS.map((b) => (
+          <article class:list={['brand-archive-card glass-card-3d', { 'is-featured': b.isFeaturedPrimary }]}>
+            <div class="bac-top">
+              <div class="bac-id">
+                <BrandMonogram monogram={b.monogram} accentColor={b.accentColor} logoUrl={b.logoUrl} name={b.name} size={48} isPrimary={b.isFeaturedPrimary} />
+                <div>
+                  <span class="bac-code">{b.code}</span>
+                  <h2 class="bac-name">
+                    <a href={`/brands/${b.slug}/`}>{b.name}</a>
+                  </h2>
+                  <span class="bac-en">{b.englishName}</span>
+                </div>
+              </div>
+              <span class:list={['pill', b.isFeaturedPrimary ? 'pill-coral' : 'pill-cyan']}>
+                {b.featuredLabel}
+              </span>
+            </div>
+
+            <p class="bac-summary">{b.summary}</p>
+
+            <dl class="bac-specs">
+              <div>
+                <dt>套餐摘要</dt>
+                <dd>{b.plansSummary}</dd>
+              </div>
+              <div>
+                <dt>线路类型</dt>
+                <dd>{b.lineType}</dd>
+              </div>
+              <div>
+                <dt>节点地区</dt>
+                <dd>{b.nodeRegions}</dd>
+              </div>
+              <div>
+                <dt>Clash 适配</dt>
+                <dd>{b.clashCompatible ? '支持标准 Clash / Mihomo 订阅' : '待核实'}</dd>
+              </div>
+            </dl>
+
+            <div class="bac-actions">
+              <a href={`/brands/${b.slug}/`} class="btn btn-primary btn-sm">查看完整档案</a>
+              <a
+                href={b.registerUrl}
+                target="_blank"
+                rel="nofollow sponsored noopener noreferrer"
+                class:list={['btn btn-sm', b.isFeaturedPrimary ? 'btn-coral' : 'btn-glass']}
+              >
+                官方注册 ↗
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.86rem;
+    color: var(--ink-subtle);
+    margin-bottom: 20px;
+  }
+
+  .brands-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  @media (min-width: 768px) {
+    .brands-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1120px) {
+    .brands-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .brand-archive-card {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .brand-archive-card.is-featured {
+    border: 2px solid rgba(255, 90, 54, 0.45);
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(255, 247, 244, 0.92));
+  }
+
+  .bac-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .bac-id {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .bac-code {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--ink-subtle);
+  }
+
+  .bac-name {
+    margin: 2px 0 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+
+  .bac-name a {
+    color: var(--ink-primary);
+  }
+
+  .bac-en {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-subtle);
+  }
+
+  .bac-summary {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    line-height: 1.65;
+  }
+
+  .bac-specs {
+    margin: 0;
+    display: grid;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(244, 247, 251, 0.85);
+    font-size: 0.83rem;
+  }
+
+  .bac-specs div {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 8px;
+  }
+
+  .bac-specs dt {
+    font-weight: 700;
+    color: var(--ink-subtle);
+  }
+
+  .bac-specs dd {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-weight: 600;
+  }
+
+  .bac-actions {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+</style>

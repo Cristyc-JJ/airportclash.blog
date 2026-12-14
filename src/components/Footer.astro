@@ -1,0 +1,164 @@
+---
+import { PRIMARY_BRAND } from '../data/brands';
+---
+
+<footer class="site-footer" data-pagefind-ignore>
+  <div class="container">
+    <div class="footer-grid">
+      <!-- Column 1: Brand Intro -->
+      <div class="footer-brand">
+        <a href="/" aria-label="机场clash 首页">
+          <img src="/logo.svg" alt="机场clash Logo" width="210" height="45" />
+        </a>
+        <p class="footer-desc">
+          <strong>机场clash（airportclash.blog）</strong> 是一个面向 2026-2027 年机场推荐与 Clash 用户的技术向资料库与选购平台，系统梳理机场品牌档案、套餐价格、线路架构与客户端排障方案。
+        </p>
+        <div class="footer-disclosure">
+          <strong>披露声明：</strong>本站唯一重点商业主推品牌为「<a href={`/brands/${PRIMARY_BRAND.slug}/`}>{PRIMARY_BRAND.name}</a>」，其余 11 家品牌按收录顺序展示。本站不伪造测速评分，所有价格与实时节点请以各品牌官网为准。
+        </div>
+      </div>
+
+      <!-- Column 2: 推荐栏目 -->
+      <div class="footer-col">
+        <h3 class="footer-heading">推荐栏目</h3>
+        <ul class="footer-list">
+          <li><a href="/airport-recommendation/">2026—2027 机场推荐指南</a></li>
+          <li><a href="/topics/high-speed-airport/">高速机场推荐</a></li>
+          <li><a href="/topics/stable-airport/">稳定机场推荐</a></li>
+          <li><a href="/topics/cost-effective-airport/">性价比机场推荐</a></li>
+          <li><a href="/topics/easy-to-use-airport/">好用机场推荐</a></li>
+          <li><a href="/topics/monthly-airport/">月付机场推荐</a></li>
+          <li><a href="/topics/iplc-airport/">专线机场推荐</a></li>
+          <li><a href="/topics/high-traffic-airport/">大流量机场推荐</a></li>
+          <li><a href="/brands/">12 家品牌资料库</a></li>
+          <li><a href="/plans/">套餐与线路比较中心</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Clash 教程 -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Clash 教程与排障</h3>
+        <ul class="footer-list">
+          <li><a href="/clash/">Clash 用户专区首页</a></li>
+          <li><a href="/articles/clash-usage-guide/">Clash 使用教程</a></li>
+          <li><a href="/articles/clash-verge-rev-guide/">Clash Verge Rev 教程</a></li>
+          <li><a href="/articles/mihomo-core-guide/">Mihomo 使用指南</a></li>
+          <li><a href="/articles/clash-subscription-import/">机场订阅怎么导入 Clash</a></li>
+          <li><a href="/articles/clash-rule-mode-guide/">Clash 规则模式教程</a></li>
+          <li><a href="/articles/clash-tun-mode-guide/">TUN 模式详解</a></li>
+          <li><a href="/articles/clash-node-timeout-fix/">Clash 节点超时怎么办</a></li>
+          <li><a href="/articles/iplc-vs-iepl-guide/">IPLC 和 IEPL 区别</a></li>
+          <li><a href="/faq/">常见问题 FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: 法律与说明 -->
+      <div class="footer-col">
+        <h3 class="footer-heading">法律与说明</h3>
+        <ul class="footer-list">
+          <li><a href="/about/">关于我们</a></li>
+          <li><a href="/privacy/">隐私政策</a></li>
+          <li><a href="/terms/">服务条款</a></li>
+          <li><a href="/disclaimer/">免责声明</a></li>
+          <li><a href="/corrections/">纠错说明</a></li>
+          <li><a href="/changelog/">更新记录</a></li>
+          <li><a href="/sitemap/">全站地图 Sitemap</a></li>
+          <li><a href="/sitemap-index.xml">XML Sitemap</a></li>
+          <li><a href="/rss.xml">RSS 订阅源</a></li>
+          <li><a href="/search/">全站检索（Pagefind）</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026-2027 机场clash · airportclash.blog. 保留所有权利。</p>
+      <p class="footer-note">本站内容仅作技术科普与信息整理参考，请遵守所在地法律法规。</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 72px;
+    padding-top: 56px;
+    padding-bottom: 36px;
+    background: linear-gradient(180deg, rgba(237, 243, 250, 0.65), rgba(226, 236, 248, 0.92));
+    border-top: 1px solid rgba(2, 132, 199, 0.16);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  @media (min-width: 768px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .footer-grid {
+      grid-template-columns: 1.45fr 1fr 1fr 0.95fr;
+    }
+  }
+
+  .footer-desc {
+    margin: 14px 0;
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+    line-height: 1.75;
+  }
+
+  .footer-disclosure {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(255, 90, 54, 0.22);
+    font-size: 0.84rem;
+    color: var(--ink-secondary);
+    line-height: 1.65;
+  }
+
+  .footer-heading {
+    margin: 0 0 14px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+
+  .footer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .footer-list a {
+    font-size: 0.89rem;
+    color: var(--ink-muted);
+  }
+
+  .footer-list a:hover {
+    color: var(--accent-cyan);
+  }
+
+  .footer-bottom {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.84rem;
+    color: var(--ink-subtle);
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+</style>

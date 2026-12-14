@@ -1,0 +1,13 @@
+competitor,url,page_type,title,h1,http_status,notes
+fanqiangjichang.cc,https://fanqiangjichang.cc/,homepage,2026年12月机场推荐与排行榜：12家机场品牌评测、套餐价格对比与选购指南 | 墙外机场,2026年12月机场推荐与排行榜：12家机场品牌评测、套餐价格对比与选购指南,200,两栏文档布局+右侧粘性目录；包含12家目录、对比表、连续评测与6条FAQ
+fanqiangjichang.cc,https://fanqiangjichang.cc/brands/bianyuanjiedian/,brand_review,边缘节点评测与套餐价格（EdgeNova）：线路资料、协议兼容与购买注意事项 | 墙外机场,边缘节点评测与套餐价格（EdgeNova）：线路资料、协议兼容与购买注意事项,200,36站内互链，包含面包屑与完整品牌资料
+fanqiangjichang.cc,https://fanqiangjichang.cc/ranking/cheap/,ranking_category,便宜机场推荐：明确月付低价档位与低价超售风险提示 | 墙外机场,便宜机场推荐：明确月付低价档位与低价超售风险提示,200,60站内互链，聚焦低价与超售风险提示
+fanqiangjichang.cc,https://fanqiangjichang.cc/knowledge/shadowrocket-ios-guide/,tutorial,Shadowrocket（小火箭）iOS 订阅配置、分流规则与节点管理教程 | 墙外机场,Shadowrocket（小火箭）iOS 订阅配置、分流规则与节点管理教程,200,客户端实操教程页
+fanqiangjichang.cc,https://fanqiangjichang.cc/plans/,plans_comparison,2026年12月机场套餐与价格对比（月付 / 年付 / 不限时流量套餐） | 墙外机场,2026年12月机场套餐与价格对比（月付 / 年付 / 不限时流量套餐）,200,70站内互链，汇总月付/年付/一次性套餐
+fanqiangjichang.cc,https://fanqiangjichang.cc/faq/,faq_center,机场常见问题（FAQ）：机场选购、套餐价格、订阅导入与客户端使用指南 | 墙外机场,机场常见问题（FAQ）：机场选购、套餐价格、订阅导入与客户端使用指南,200,支持关键词搜索与9个分类筛选，共80条问答
+jichangssr.vip,https://jichangssr.vip/,homepage,机场推荐与机场排行榜 - 稳定机场、靠谱机场及深度评测 | 机场SSR,机场推荐与机场排行榜：稳定、靠谱、高性价比机场深度评测,200,两栏Hero+右侧边缘节点聚光灯；12家品牌筛选器+7列套餐预览+FAQ
+jichangssr.vip,https://jichangssr.vip/airports/bianyuan-jiedian/,brand_review,边缘节点（EdgeNova）评测 - 套餐价格、全线 IPLC 专线与优惠码 - 机场SSR,边缘节点（EdgeNova）深度评测,200,8段编号评测结构，互链至套餐页、对比页与同类品牌
+jichangssr.vip,https://jichangssr.vip/ranking/,ranking_hub,2026 机场排行榜 - 稳定机场、性价比机场、专线与月付机场横向对比 - 机场SSR,机场排行榜：主流机场品牌资料与综合对比,200,含综合/专线/性价比/月付多维对比与商业披露
+jichangssr.vip,https://jichangssr.vip/knowledge/,knowledge_hub,机场知识库 - 机场基础知识、SSR协议、Clash教程与网络技术百科 | 机场SSR,机场知识库：机场基础知识、代理协议、客户端教程与线路百科,200,分6大类目录汇总60篇知识文章
+jichangssr.vip,https://jichangssr.vip/knowledge/clients/clash-verge-rev-install/,tutorial,Clash Verge Rev安装教程：Windows/macOS/Linux下载、服务模式与首启排错 | 机场SSR,Clash Verge Rev安装教程：Windows、macOS 与 Linux 部署指南,200,10个H2结构，涵盖三端安装与排错内链
+jichangssr.vip,https://jichangssr.vip/plans/,plans_comparison,机场套餐价格大全：月付、年付与一次性套餐对比 - 机场SSR,机场套餐价格对比：月付、年付与流量成本分析,200,客户端筛选器覆盖33条套餐记录

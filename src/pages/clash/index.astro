@@ -1,0 +1,266 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PRIMARY_BRAND } from '../../data/brands';
+
+const articles = await getCollection('articles');
+const clashArticles = articles.filter((a) => a.data.category === 'clash');
+const networkArticles = articles.filter((a) => a.data.category === 'network');
+
+const clashModules = [
+  { title: 'Clash 客户端教程总览', href: '/articles/clash-usage-guide/', tag: '入门必读', desc: '梳理桌面与移动端 Clash 生态客户端选型与基础工作流。' },
+  { title: 'Clash Verge Rev 教程', href: '/articles/clash-verge-rev-guide/', tag: '桌面主力', desc: '2026-2027 主流开源桌面客户端安装、服务模式与配置要点。' },
+  { title: 'Mihomo 使用指南', href: '/articles/mihomo-core-guide/', tag: '内核解析', desc: '理解 Mihomo（原 Clash.Meta）核心特性、协议支持与 YAML 结构。' },
+  { title: '机场订阅导入教程', href: '/articles/clash-subscription-import/', tag: '实操步骤', desc: '一键导入与手动复制 URL 的完整流程，附常见拉取失败排查。' },
+  { title: '节点选择指南', href: '/articles/clash-node-selection-guide/', tag: '策略组', desc: '手动切换、URL-Test 自动测速与故障转移策略组的合理搭配。' },
+  { title: '规则模式说明', href: '/articles/clash-rule-mode-guide/', tag: '分流核心', desc: 'Rule、Global、Direct 三种模式的区别与国内直连防跑偏设置。' },
+  { title: 'TUN 模式说明', href: '/articles/clash-tun-mode-guide/', tag: '虚拟网卡', desc: '系统代理无法接管终端/游戏/特定应用时如何正确启用 TUN。' },
+  { title: '常见连接故障排查', href: '/articles/clash-node-timeout-fix/', tag: '排障手册', desc: '针对节点超时、已连接无网络、DNS 异常的系统化排查流程。' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: 'https://airportclash.blog/' },
+      { '@type': 'ListItem', position: 2, name: 'Clash 用户专区', item: 'https://airportclash.blog/clash/' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Clash 用户专区：Clash Verge Rev、Mihomo 内核、订阅导入与 TUN 模式教程 | 机场clash"
+  description="专为 Clash 用户打造的技术专区，涵盖 Clash Verge Rev 安装、Mihomo 内核指南、机场订阅导入、规则分流、TUN 模式与连接排障。"
+  jsonLd={jsonLd}
+>
+  <section class="section-block">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <span>Clash 用户专区</span>
+      </nav>
+
+      <div class="clash-hero glass-panel">
+        <div class="ch-left">
+          <span class="pill pill-cyan">Clash 教程与排障专区</span>
+          <h1>Clash 用户专区：客户端配置、订阅导入与排障中心</h1>
+          <p>
+            围绕 <strong>Clash Verge Rev</strong> 与 <strong>Mihomo</strong> 内核的真实使用场景，系统整理订阅导入、规则分流、TUN 虚拟网卡与超时排障教程，帮助新手快速上手并稳定使用。
+          </p>
+          <div class="ch-btns">
+            <a href="/topics/clash-airport/" class="btn btn-primary">查看 Clash 机场推荐</a>
+            <a href={`/brands/${PRIMARY_BRAND.slug}/`} class="btn btn-coral">主推：边缘节点（Clash 适配）</a>
+          </div>
+        </div>
+        <div class="ch-terminal" aria-hidden="true">
+          <div class="term-bar">
+            <span></span><span></span><span></span>
+            <code>mihomo-config.yaml</code>
+          </div>
+          <pre><code>mode: rule
+mixed-port: 7897
+tun:
+  enable: true
+  stack: system
+  auto-route: true
+dns:
+  enable: true
+  enhanced-mode: fake-ip</code></pre>
+        </div>
+      </div>
+
+      <div class="modules-grid">
+        {clashModules.map((m) => (
+          <a href={m.href} class="module-card glass-card-3d">
+            <span class="pill pill-violet">{m.tag}</span>
+            <h2>{m.title}</h2>
+            <p>{m.desc}</p>
+            <span class="mc-link">阅读教程 →</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="extra-links glass-panel">
+        <h2>更多 Clash 与网络排障文章</h2>
+        <div class="el-cols">
+          <ul>
+            {clashArticles.map((a) => (
+              <li><a href={`/articles/${a.id}/`}>{a.data.h1}</a></li>
+            ))}
+          </ul>
+          <ul>
+            {networkArticles.map((a) => (
+              <li><a href={`/articles/${a.id}/`}>{a.data.h1}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.86rem;
+    color: var(--ink-subtle);
+    margin-bottom: 20px;
+  }
+
+  .clash-hero {
+    padding: 30px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: center;
+    margin-bottom: 32px;
+  }
+
+  @media (min-width: 960px) {
+    .clash-hero {
+      grid-template-columns: 1.25fr 0.75fr;
+      padding: 38px;
+    }
+  }
+
+  .ch-left h1 {
+    margin: 12px 0 14px;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 900;
+    line-height: 1.25;
+  }
+
+  .ch-left p {
+    margin: 0 0 20px;
+    color: var(--ink-muted);
+    font-size: 1.02rem;
+  }
+
+  .ch-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .ch-terminal {
+    border-radius: 16px;
+    background: #0f172a;
+    color: #e2e8f0;
+    overflow: hidden;
+    box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.35);
+  }
+
+  .term-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.06);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: #94a3b8;
+  }
+
+  .term-bar span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #475569;
+  }
+
+  .term-bar code {
+    margin-left: 8px;
+  }
+
+  .ch-terminal pre {
+    margin: 0;
+    padding: 16px 18px;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    line-height: 1.65;
+    overflow-x: auto;
+  }
+
+  .modules-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 32px;
+  }
+
+  @media (min-width: 768px) {
+    .modules-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1120px) {
+    .modules-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .module-card {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: inherit;
+  }
+
+  .module-card h2 {
+    margin: 4px 0 0;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+
+  .module-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  .mc-link {
+    margin-top: auto;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+  }
+
+  .extra-links {
+    padding: 28px;
+  }
+
+  .extra-links h2 {
+    margin: 0 0 18px;
+    font-size: 1.35rem;
+    font-weight: 800;
+  }
+
+  .el-cols {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  @media (min-width: 768px) {
+    .el-cols {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .el-cols ul {
+    margin: 0;
+    padding-left: 1.2em;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+</style>

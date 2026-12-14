@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到 (404) | 机场clash"
+  description="您访问的页面不存在或已移动。"
+  noindex={true}
+>
+  <section class="section-block">
+    <div class="container">
+      <div class="glass-panel err-box">
+        <span class="pill pill-coral">404 页面未找到</span>
+        <h1>页面未找到</h1>
+        <p>您访问的地址可能已变更，请返回首页或使用全站检索查找机场品牌与 Clash 教程。</p>
+        <div class="err-btns">
+          <a href="/" class="btn btn-primary">返回首页</a>
+          <a href="/search/" class="btn btn-glass">全站搜索</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .err-box { padding: 48px 28px; text-align: center; max-width: 640px; margin: 0 auto; }
+  .err-btns { display: flex; justify-content: center; gap: 12px; margin-top: 22px; }
+</style>

@@ -1,0 +1,684 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero3D from '../components/Hero3D.astro';
+import DualRanking from '../components/DualRanking.astro';
+import BrandMonogram from '../components/BrandMonogram.astro';
+import { BRANDS, PRIMARY_BRAND } from '../data/brands';
+import { TOPICS } from '../data/topics';
+import { FAQS } from '../data/faqs';
+
+const allArticles = await getCollection('articles');
+const featuredArticles = allArticles.filter((a) => a.data.featuredOnHome).slice(0, 7);
+
+const clashZoneCards = [
+  { title: 'Clash 客户端教程', href: '/articles/clash-usage-guide/', tag: '总览' },
+  { title: 'Clash Verge Rev 教程', href: '/articles/clash-verge-rev-guide/', tag: '桌面主力' },
+  { title: 'Mihomo 使用指南', href: '/articles/mihomo-core-guide/', tag: '内核' },
+  { title: '机场订阅导入教程', href: '/articles/clash-subscription-import/', tag: '必学' },
+  { title: '节点选择指南', href: '/articles/clash-node-selection-guide/', tag: '策略' },
+  { title: '规则模式说明', href: '/articles/clash-rule-mode-guide/', tag: '分流' },
+  { title: 'TUN 模式说明', href: '/articles/clash-tun-mode-guide/', tag: '进阶' },
+  { title: '常见连接故障排查', href: '/articles/clash-node-timeout-fix/', tag: '排障' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: '2026-2027 机场推荐收录品牌目录',
+    itemListElement: BRANDS.map((b, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: `${b.name} (${b.englishName})`,
+      url: `https://airportclash.blog/brands/${b.slug}/`,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.slice(0, 7).map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="2026—2027机场推荐：高速、稳定、性价比机场与 Clash 使用指南 | 机场clash"
+  description="机场clash（airportclash.blog）专注 2026-2027 机场推荐、机场排行榜、12 家机场品牌档案对比与 Clash Verge Rev / Mihomo 使用教程，唯一重点主推边缘节点。"
+  jsonLd={jsonLd}
+>
+  <!-- 01｜3D 轨道核心舱 Hero 首屏 -->
+  <Hero3D />
+
+  <!-- 02｜科技星图环绕榜单 + 纵向信息榜单 -->
+  <DualRanking />
+
+  <!-- 03｜机场专题入口 -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <h2 class="section-title">机场推荐专题入口</h2>
+        <p class="section-desc">
+          按速率、稳定性、性价比、付费周期与 Clash 场景划分的 8 大独立选型专题，点击直达对应机场推荐指南。
+        </p>
+      </div>
+
+      <div class="console-grid reveal-up">
+        {TOPICS.slice(1).map((t, idx) => (
+          <a href={`/topics/${t.slug}/`} class="console-panel glass-card-3d">
+            <div class="cp-top">
+              <span class="cp-code">机场专题</span>
+              <span class="cp-dot" data-idx={idx % 4}></span>
+            </div>
+            <h3>{t.name}</h3>
+            <p class="cp-kw">关键词：{t.primaryKeyword}</p>
+            <div class="cp-bar" aria-hidden="true"><span></span></div>
+            <span class="cp-go">查看专题 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04｜12家品牌资料库 -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <h2 class="section-title">12 家机场品牌资料库</h2>
+        <p class="section-desc">
+          采用 3D 半透明玻璃档案卡片呈现各品牌真实核验参数与 Clash 兼容状态，支持快速进入详情档案或官方注册入口。
+        </p>
+      </div>
+
+      <div class="archive-grid reveal-up">
+        {BRANDS.map((b) => (
+          <article class:list={['archive-card glass-card-3d', { 'is-primary-card': b.isFeaturedPrimary }]}>
+            <div class="ac-head">
+              <div class="ac-brand">
+                <BrandMonogram monogram={b.monogram} accentColor={b.accentColor} logoUrl={b.logoUrl} name={b.name} size={46} isPrimary={b.isFeaturedPrimary} />
+                <div>
+                  <h3><a href={`/brands/${b.slug}/`}>{b.name}</a></h3>
+                  <span class="ac-en">{b.englishName} · {b.code}</span>
+                </div>
+              </div>
+              <span class:list={['pill', b.isFeaturedPrimary ? 'pill-coral' : 'pill-mint']}>
+                {b.isFeaturedPrimary ? '重点主推' : '适合 Clash'}
+              </span>
+            </div>
+
+            <p class="ac-sum">{b.summary}</p>
+
+            <div class="ac-blocks">
+              <div class="ac-block">
+                <span>套餐摘要</span>
+                <strong>{b.plansSummary}</strong>
+              </div>
+              <div class="ac-block">
+                <span>线路摘要</span>
+                <strong>{b.lineType}</strong>
+              </div>
+              <div class="ac-block">
+                <span>节点摘要</span>
+                <strong>{b.nodeRegions}</strong>
+              </div>
+            </div>
+
+            <div class="ac-btns">
+              <a href={`/brands/${b.slug}/`} class="btn btn-glass btn-sm">详情档案</a>
+              <a
+                href={b.registerUrl}
+                target="_blank"
+                rel="nofollow sponsored noopener noreferrer"
+                class:list={['btn btn-sm', b.isFeaturedPrimary ? 'btn-coral' : 'btn-primary']}
+              >
+                注册入口 ↗
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 05｜Clash 用户专区 -->
+  <section class="section-block">
+    <div class="container">
+      <div class="clash-banner glass-panel reveal-up">
+        <div class="cb-head">
+          <div>
+            <h2 class="section-title">Clash 用户专区</h2>
+            <p class="section-desc">
+              围绕 Clash Verge Rev、Mihomo 内核、订阅导入、规则模式与 TUN 模式的完整实战文档，帮您把机场订阅真正用稳、用顺。
+            </p>
+          </div>
+          <a href="/clash/" class="btn btn-primary">进入 Clash 专区 →</a>
+        </div>
+
+        <div class="cb-grid">
+          {clashZoneCards.map((c) => (
+            <a href={c.href} class="cb-item glass-card-3d">
+              <div class="cb-top">
+                <span class="pill pill-violet">{c.tag}</span>
+              </div>
+              <h3>{c.title}</h3>
+              <span class="cb-go">查看教程 →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06｜套餐与线路比较中心 -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <h2 class="section-title">套餐与线路比较中心</h2>
+        <p class="section-desc">
+          买机场前先看懂月付、年付、一次性流量、倍率扣减与 IPLC/IEPL/中转线路差异，避免花冤枉钱。
+        </p>
+      </div>
+
+      <div class="compare-grid reveal-up">
+        <div class="compare-card glass-card-3d">
+          <span class="pill pill-cyan">周期选择</span>
+          <h3>月付 / 年付 / 一次性套餐</h3>
+          <p>新手优先月付试错；稳定使用 1-2 个月后再考虑年付折扣；一次性流量适合极低频备用场景。</p>
+          <a href="/articles/monthly-vs-annual-plans/">查看周期对比指南 →</a>
+        </div>
+        <div class="compare-card glass-card-3d">
+          <span class="pill pill-violet">流量与倍率</span>
+          <h3>流量额度与倍率计算</h3>
+          <p>真实可用流量 = 套餐月流量 ÷ 节点平均倍率。高频使用 2x 以上倍率节点时需提前折算成本。</p>
+          <a href="/articles/airport-plans-comparison-guide/">查看倍率核算方法 →</a>
+        </div>
+        <div class="compare-card glass-card-3d">
+          <span class="pill pill-mint">线路架构</span>
+          <h3>IPLC / IEPL / 中转差异</h3>
+          <p>IEPL 与 IPLC 属于跨境专线架构，公网干扰少；中转节点性价比高，适合日常大流量访问。</p>
+          <a href="/articles/iplc-vs-iepl-guide/">查看线路深度科普 →</a>
+        </div>
+        <div class="compare-card glass-card-3d">
+          <span class="pill pill-coral">全站对比表</span>
+          <h3>12 家品牌参数总览表</h3>
+          <p>在一张表中快速对照 12 家收录品牌的付费周期、线路架构与 Clash 适配情况。</p>
+          <a href="/plans/">进入套餐比较中心 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07｜深度文章模块 -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <h2 class="section-title">深度文章与选购指南</h2>
+        <p class="section-desc">
+          首批构建 30+ 篇独立搜索引擎意图文章，涵盖机场推荐完整指南、稳定/高速/性价比选型、线路科普与排障实操。
+        </p>
+      </div>
+
+      <div class="featured-articles-grid reveal-up">
+        {featuredArticles.map((art) => (
+          <a href={`/articles/${art.id}/`} class="fa-card glass-card-3d">
+            <div class="fa-banner">
+              <span class="pill pill-cyan">{art.data.categoryLabel}</span>
+              <span class="fa-time">{art.data.readingMinutes} 分钟阅读</span>
+            </div>
+            <h3>{art.data.h1}</h3>
+            <p>{art.data.description}</p>
+            <span class="fa-more">阅读全文 →</span>
+          </a>
+        ))}
+        <a href="/articles/" class="fa-card fa-all-card glass-card-3d">
+          <span class="pill pill-coral">全站内容库</span>
+          <h3>浏览全部 {allArticles.length} 篇深度文章与 Clash 教程</h3>
+          <p>按核心支柱、Clash 教程、套餐比较与网络排障四大分类自由筛选。</p>
+          <span class="btn btn-primary btn-sm" style="align-self:flex-start;">进入文章库 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08｜FAQ -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <h2 class="section-title">机场推荐与 Clash 常见问题</h2>
+        <p class="section-desc">围绕机场选型、Clash 适配、稳定性判断、套餐周期与连接排障的高频问题解答。</p>
+      </div>
+
+      <div class="home-faq-list reveal-up">
+        {FAQS.slice(0, 7).map((item, i) => (
+          <details class="hf-item glass-card-3d" open={i === 0}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+
+      <div class="hf-cta reveal-up">
+        <a href="/faq/" class="btn btn-glass">查看完整 FAQ 中心 →</a>
+        <a href={`/brands/${PRIMARY_BRAND.slug}/`} class="btn btn-coral">前往主推品牌：边缘节点 →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Section 03: Tech Console Panels */
+  .console-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  @media (min-width: 640px) {
+    .console-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .console-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .console-panel {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: inherit;
+  }
+
+  .cp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cp-code {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--digital-violet-deep);
+  }
+
+  .cp-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--ice-cyan);
+    box-shadow: 0 0 10px var(--ice-cyan);
+  }
+
+  .cp-dot[data-idx="1"] { background: var(--digital-violet); box-shadow: 0 0 10px var(--digital-violet); }
+  .cp-dot[data-idx="2"] { background: var(--neon-mint); box-shadow: 0 0 10px var(--neon-mint); }
+  .cp-dot[data-idx="3"] { background: var(--coral-orange); box-shadow: 0 0 10px var(--coral-orange); }
+
+  .console-panel h3 {
+    margin: 0;
+    font-size: 1.16rem;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+
+  .cp-kw {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+
+  .cp-bar {
+    height: 3px;
+    width: 100%;
+    border-radius: 3px;
+    background: rgba(89, 195, 255, 0.16);
+    overflow: hidden;
+    margin-top: 4px;
+  }
+
+  .cp-bar span {
+    display: block;
+    height: 100%;
+    width: 48%;
+    background: linear-gradient(90deg, var(--ice-cyan), var(--digital-violet));
+    transition: width 0.3s ease;
+  }
+
+  .console-panel:hover .cp-bar span {
+    width: 100%;
+  }
+
+  .cp-go {
+    margin-top: auto;
+    padding-top: 4px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ice-cyan-deep);
+  }
+
+  /* Section 04: 12 Brands Archive Grid */
+  .archive-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  @media (min-width: 768px) {
+    .archive-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1120px) {
+    .archive-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .archive-card {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .archive-card.is-primary-card {
+    border: 2px solid rgba(255, 138, 87, 0.52);
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(255, 244, 239, 0.92));
+  }
+
+  .ac-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .ac-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ac-brand h3 {
+    margin: 0;
+    font-size: 1.14rem;
+    font-weight: 800;
+  }
+
+  .ac-brand h3 a {
+    color: var(--ink-primary);
+  }
+
+  .ac-en {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-subtle);
+  }
+
+  .ac-sum {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  .ac-blocks {
+    display: grid;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 14px;
+    background: rgba(238, 246, 251, 0.88);
+    border: 1px solid rgba(89, 195, 255, 0.18);
+  }
+
+  .ac-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.82rem;
+  }
+
+  .ac-block span {
+    color: var(--ink-subtle);
+    font-weight: 700;
+  }
+
+  .ac-block strong {
+    color: var(--ink-secondary);
+    font-weight: 600;
+  }
+
+  .ac-btns {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Section 05: Clash Banner */
+  .clash-banner {
+    padding: 26px;
+  }
+
+  @media (min-width: 768px) {
+    .clash-banner {
+      padding: 36px;
+    }
+  }
+
+  .cb-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 18px;
+    margin-bottom: 26px;
+  }
+
+  .cb-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  @media (min-width: 640px) {
+    .cb-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .cb-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .cb-item {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: inherit;
+  }
+
+  .cb-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cb-code {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--ink-subtle);
+  }
+
+  .cb-item h3 {
+    margin: 0;
+    font-size: 1.04rem;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+
+  .cb-go {
+    margin-top: auto;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ice-cyan-deep);
+  }
+
+  /* Section 06: Compare Grid */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  @media (min-width: 768px) {
+    .compare-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .compare-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .compare-card {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .compare-card h3 {
+    margin: 4px 0 0;
+    font-size: 1.1rem;
+    font-weight: 800;
+  }
+
+  .compare-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    line-height: 1.65;
+  }
+
+  .compare-card a {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+
+  /* Section 07: Featured Articles */
+  .featured-articles-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  @media (min-width: 768px) {
+    .featured-articles-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .featured-articles-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .fa-card {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: inherit;
+  }
+
+  .fa-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(89, 195, 255, 0.14), rgba(143, 124, 255, 0.12));
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--digital-violet-deep);
+  }
+
+  .fa-card h3 {
+    margin: 0;
+    font-size: 1.04rem;
+    font-weight: 800;
+    line-height: 1.42;
+    color: var(--ink-primary);
+  }
+
+  .fa-card p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  .fa-more {
+    margin-top: auto;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ice-cyan-deep);
+  }
+
+  .fa-all-card {
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(238, 246, 251, 0.95));
+    border: 1.5px solid rgba(89, 195, 255, 0.42);
+  }
+
+  /* Section 08: Home FAQ */
+  .home-faq-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .hf-item {
+    padding: 18px 22px;
+  }
+
+  .hf-item summary {
+    font-weight: 800;
+    font-size: 1.02rem;
+    color: var(--ink-primary);
+    cursor: pointer;
+  }
+
+  .hf-item p {
+    margin: 10px 0 0;
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+    line-height: 1.75;
+  }
+
+  .hf-cta {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

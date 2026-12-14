@@ -1,0 +1,212 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const allArticles = await getCollection('articles');
+const sorted = allArticles.sort((a, b) => (a.data.category > b.data.category ? 1 : -1));
+
+const categories = [
+  { id: 'all', label: '全部文章' },
+  { id: 'pillar', label: '核心支柱指南' },
+  { id: 'clash', label: 'Clash 教程专区' },
+  { id: 'comparison', label: '套餐与选购比较' },
+  { id: 'network', label: '线路知识与排障' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: 'https://airportclash.blog/' },
+      { '@type': 'ListItem', position: 2, name: '深度文章与教程库', item: 'https://airportclash.blog/articles/' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="深度文章与 Clash 使用教程库（30+ 篇实操指南） | 机场clash"
+  description="汇集 2026-2027 机场推荐完整指南、Clash Verge Rev 教程、Mihomo 配置、套餐对比、IPLC/IEPL 线路科普与常见故障排查。"
+  jsonLd={jsonLd}
+>
+  <section class="section-block">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <span>深度文章与教程库</span>
+      </nav>
+
+      <div class="section-header">
+        <h1 class="section-title">机场推荐深度文章与 Clash 教程中心</h1>
+        <p class="section-desc">
+          每篇文章对应独立搜索意图与主关键词，涵盖机场选购方法论、Clash Verge Rev / Mihomo 实战、套餐倍率分析与网络排障。
+        </p>
+      </div>
+
+      <div class="filter-bar" id="article-filters">
+        {categories.map((c, idx) => (
+          <button
+            type="button"
+            class:list={['filter-pill', { active: idx === 0 }]}
+            data-cat={c.id}
+          >
+            {c.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="articles-grid" id="articles-grid">
+        {sorted.map((entry) => (
+          <article class="article-card glass-card-3d" data-category={entry.data.category}>
+            <div class="ac-top">
+              <span class="pill pill-cyan">{entry.data.categoryLabel}</span>
+              <span class="ac-time">{entry.data.readingMinutes} 分钟阅读</span>
+            </div>
+            <h2 class="ac-title">
+              <a href={`/articles/${entry.id}/`}>{entry.data.h1}</a>
+            </h2>
+            <p class="ac-desc">{entry.data.description}</p>
+            <div class="ac-footer">
+              <span class="ac-kw">主词：{entry.data.primaryKeyword}</span>
+              <a href={`/articles/${entry.id}/`} class="ac-link">阅读全文 →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const btns = document.querySelectorAll('#article-filters .filter-pill');
+    const cards = document.querySelectorAll('#articles-grid .article-card');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-cat');
+        btns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        cards.forEach((card) => {
+          const match = cat === 'all' || card.getAttribute('data-category') === cat;
+          card.style.display = match ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.86rem;
+    color: var(--ink-subtle);
+    margin-bottom: 20px;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .filter-pill {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(2, 132, 199, 0.2);
+    background: rgba(255, 255, 255, 0.85);
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+    cursor: pointer;
+  }
+
+  .filter-pill.active {
+    background: linear-gradient(135deg, var(--accent-cyan), var(--accent-violet));
+    color: #ffffff;
+    border-color: transparent;
+  }
+
+  .articles-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  @media (min-width: 768px) {
+    .articles-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1120px) {
+    .articles-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .article-card {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ac-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ac-time {
+    font-size: 0.78rem;
+    color: var(--ink-subtle);
+    font-family: var(--font-mono);
+  }
+
+  .ac-title {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+
+  .ac-title a {
+    color: var(--ink-primary);
+  }
+
+  .ac-title a:hover {
+    color: var(--accent-cyan);
+  }
+
+  .ac-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    line-height: 1.65;
+  }
+
+  .ac-footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid rgba(15, 23, 42, 0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.83rem;
+  }
+
+  .ac-kw {
+    color: var(--ink-subtle);
+    font-weight: 600;
+  }
+
+  .ac-link {
+    font-weight: 700;
+  }
+</style>

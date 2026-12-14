@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PRIMARY_BRAND } from '../data/brands';
+---
+
+<BaseLayout
+  title="关于我们（机场clash｜airportclash.blog）"
+  description="了解机场clash（airportclash.blog）的站点定位、12 家品牌收录原则、唯一重点主推披露与 Clash 教程编写规范。"
+>
+  <section class="section-block">
+    <div class="container">
+      <div class="glass-panel page-box prose-tech">
+        <h1>关于机场clash（airportclash.blog）</h1>
+        <p>
+          <strong>机场clash（https://airportclash.blog/）</strong> 是一个面向 2026-2027 年机场推荐与 Clash 客户端用户的技术向资料库与选购参考平台。我们致力于通过结构化档案、套餐维度拆解与 Clash Verge Rev / Mihomo 实操教程，降低用户在选择和使用代理订阅时的信息不对称。
+        </p>
+        <h2>核心原则与商业披露</h2>
+        <ul>
+          <li><strong>真实核验：</strong>仅展示可核验的品牌基础资料与注册入口，无法确认的实时参数（如动态价格与流量倍率）一律标注“待核实”。</li>
+          <li><strong>不伪造数据：</strong>本站坚决不伪造测速截图、运营年限、虚假评分或虚构节点数量。</li>
+          <li><strong>商业主推披露：</strong>「<a href={`/brands/${PRIMARY_BRAND.slug}/`}>{PRIMARY_BRAND.name}</a>」为本站唯一重点商业主推品牌；其余 11 家品牌按收录顺序展示，收录顺序不代表客观性能排名。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-box { padding: 34px; max-width: 900px; }
+</style>

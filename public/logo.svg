@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 56" fill="none" role="img" aria-label="机场clash 主 Logo">
+  <defs>
+    <linearGradient id="ac-main-orbit" x1="6" y1="6" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="55%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="ac-main-flight" x1="16" y1="40" x2="45" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="55%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#FF5A36"/>
+    </linearGradient>
+    <linearGradient id="ac-text-accent" x1="0" y1="0" x2="100%" y2="0">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <!-- Emblem -->
+  <g transform="translate(2, 2) scale(0.8125)">
+    <circle cx="32" cy="32" r="28" fill="#0EA5E9" fill-opacity="0.08"/>
+    <path d="M49.5 18.5A22 22 0 1 0 49.5 45.5" stroke="url(#ac-main-orbit)" stroke-width="5.2" stroke-linecap="round"/>
+    <path d="M43 22A14 14 0 1 0 43 42" stroke="#0EA5E9" stroke-width="1.6" stroke-dasharray="3 4" stroke-linecap="round" opacity="0.55"/>
+    <path d="M21 38L33.5 26.5L40 31.5L53 16" stroke="url(#ac-main-flight)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M46.5 16H53V22.5" stroke="#FF5A36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="21" cy="38" r="3.2" fill="#10B981" stroke="#FFFFFF" stroke-width="1.5"/>
+    <circle cx="33.5" cy="26.5" r="3.4" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="1.5"/>
+    <circle cx="53" cy="16" r="3.5" fill="#FF5A36" stroke="#FFFFFF" stroke-width="1.5"/>
+  </g>
+  <!-- Brand Wordmark -->
+  <text x="64" y="29" font-family="'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="800" fill="#0F172A" letter-spacing="0.3">机场<tspan fill="url(#ac-text-accent)" font-family="'Space Grotesk', 'Plus Jakarta Sans', 'Inter', sans-serif">clash</tspan></text>
+  <text x="65" y="45" font-family="'JetBrains Mono', 'Fira Code', monospace" font-size="10.5" font-weight="600" fill="#475569" letter-spacing="1.2">AIRPORTCLASH.BLOG</text>
+</svg>

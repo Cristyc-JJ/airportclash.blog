@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+---
+
+<BaseLayout
+  title="全站检索（Pagefind）：搜索机场品牌、Clash 教程与排障文章 | 机场clash"
+  description="在 airportclash.blog 全站检索 12 家机场品牌档案、Clash Verge Rev 教程、套餐对比与网络排障文章。"
+  noindex={true}
+>
+  <section class="section-block">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <span>全站搜索</span>
+      </nav>
+
+      <div class="section-header">
+        <h1 class="section-title">全站检索中心</h1>
+        <p class="section-desc">支持检索 12 家机场品牌名称、Clash 教程、IPLC/IEPL 线路知识与排障指南。</p>
+      </div>
+
+      <div class="glass-panel search-box-wrap" data-pagefind-ignore>
+        <div id="search"></div>
+      </div>
+
+      <div class="quick-tags" data-pagefind-ignore>
+        <span>热门品牌直达：</span>
+        {BRANDS.slice(0, 6).map((b) => (
+          <a href={`/brands/${b.slug}/`} class="pill pill-cyan">{b.name}</a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof PagefindUI !== 'undefined') {
+        const ui = new PagefindUI({
+          element: '#search',
+          showSubResults: true,
+          translations: {
+            placeholder: '输入关键词，例如：边缘节点、Clash Verge Rev、TUN 模式、IPLC...',
+            zero_results: '未找到与 [SEARCH_TERM] 相关的结果，请尝试更换关键词。',
+          },
+        });
+        const params = new URLSearchParams(window.location.search);
+        const q = params.get('q');
+        if (q) {
+          ui.triggerSearch(q);
+        }
+      }
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.86rem;
+    color: var(--ink-subtle);
+    margin-bottom: 20px;
+  }
+
+  .search-box-wrap {
+    padding: 26px;
+    margin-bottom: 24px;
+  }
+
+  .quick-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+</style>

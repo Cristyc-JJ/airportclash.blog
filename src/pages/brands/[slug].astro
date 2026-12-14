@@ -1,0 +1,436 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandMonogram from '../../components/BrandMonogram.astro';
+import { BRANDS, type BrandProfile } from '../../data/brands';
+
+export function getStaticPaths() {
+  return BRANDS.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: BrandProfile;
+}
+
+const { brand } = Astro.props;
+const otherBrands = BRANDS.filter((b) => b.slug !== brand.slug).slice(0, 4);
+
+const pageTitle = `${brand.name}（${brand.englishName}）评测与品牌档案：套餐、线路与 Clash 兼容说明 | 机场clash`;
+const pageDesc = `${brand.name}（${brand.englishName}）2026-2027 品牌资料核验：${brand.lineType}，${brand.clashNotes} 查看真实可核验参数、注意事项与官方注册入口。`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: 'https://airportclash.blog/' },
+      { '@type': 'ListItem', position: 2, name: '12家品牌资料库', item: 'https://airportclash.blog/brands/' },
+      { '@type': 'ListItem', position: 3, name: brand.name, item: `https://airportclash.blog/brands/${brand.slug}/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: pageTitle,
+    description: pageDesc,
+    datePublished: brand.verifiedAt,
+    dateModified: brand.verifiedAt,
+    author: { '@type': 'Organization', name: '机场clash 编辑部' },
+    publisher: { '@type': 'Organization', name: '机场clash', logo: { '@type': 'ImageObject', url: 'https://airportclash.blog/logo.png' } },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: brand.faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDesc} ogType="article" jsonLd={jsonLd}>
+  <section class="section-block">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <a href="/brands/">12家品牌资料库</a>
+        <span>/</span>
+        <span>{brand.name}</span>
+      </nav>
+
+      <!-- Brand Hero Card -->
+      <div class:list={['brand-hero glass-panel', { 'is-primary': brand.isFeaturedPrimary }]}>
+        <div class="bh-main">
+          <div class="bh-head">
+            <BrandMonogram monogram={brand.monogram} accentColor={brand.accentColor} logoUrl={brand.logoUrl} name={brand.name} size={64} isPrimary={brand.isFeaturedPrimary} />
+            <div>
+              <div class="bh-badges">
+                <span class:list={['pill', brand.isFeaturedPrimary ? 'pill-coral' : 'pill-cyan']}>{brand.featuredLabel}</span>
+                <span class="pill pill-mint">{brand.clashCompatible ? 'Clash 兼容' : '待核实'}</span>
+                <span class="bh-code">{brand.code}</span>
+              </div>
+              <h1 class="bh-title">{brand.name}（{brand.englishName}）品牌评测与资料档案</h1>
+            </div>
+          </div>
+
+          <p class="bh-summary">{brand.summary}</p>
+
+          <div class="bh-actions">
+            <a
+              href={brand.registerUrl}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
+              class:list={['btn', brand.isFeaturedPrimary ? 'btn-coral' : 'btn-primary']}
+            >
+              前往 {brand.name} 官方注册入口 ↗
+            </a>
+            <a href="/articles/clash-subscription-import/" class="btn btn-glass">
+              Clash 订阅导入教程
+            </a>
+            <a href="/plans/" class="btn btn-glass">
+              横向对比套餐
+            </a>
+          </div>
+        </div>
+
+        <aside class="bh-meta-box">
+          <h3>核验元数据</h3>
+          <ul>
+            <li><strong>收录序号：</strong>#{String(brand.order).padStart(2, '0')}（非客观性能排名）</li>
+            <li><strong>商业关系：</strong>{brand.isFeaturedPrimary ? '全站唯一重点主推品牌（含推广合作）' : '常规收录品牌（含邀请注册入口）'}</li>
+            <li><strong>数据来源：</strong>{brand.dataSource}</li>
+            <li><strong>最近核验：</strong>{brand.verifiedAt}</li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- 20-Field Structured Archive Table -->
+      <div class="brand-content-grid">
+        <div class="brand-main-col">
+          <section class="glass-panel panel-pad prose-tech">
+            <h2>一、品牌简介与品牌定位</h2>
+            <p>
+              <strong>{brand.name}（{brand.englishName}）</strong>在本站收录序列中编号为 <code>{brand.code}</code>。
+              {brand.isFeaturedPrimary
+                ? '作为本站（airportclash.blog）2026—2027 年度唯一重点商业主推机场品牌，边缘节点主要定位为面向 Clash Verge Rev 与 Mihomo 内核用户的日常主力与多设备协同方案。'
+                : `作为本站 12 家收录机场品牌库成员之一，${brand.name}主要面向需要标准 Clash 订阅接入与多地区节点备选的用户群体。`}
+            </p>
+            <p>{brand.summary}</p>
+
+            <h2>二、官方入口、注册入口与核验参数总表</h2>
+            <p>
+              以下参数基于品牌公开注册入口与人工核验记录整理。未公开或实时变动的字段均标为「待核实」，请点击
+              <a href={brand.registerUrl} target="_blank" rel="nofollow sponsored noopener noreferrer">{brand.name} 官方注册入口 ↗</a>
+              在登录后以控制台实时展示为准。
+            </p>
+            <div class="table-scroll">
+              <table class="spec-table">
+                <tbody>
+                  <tr><th>品牌名称</th><td>{brand.name}</td><th>英文名</th><td>{brand.englishName}</td></tr>
+                  <tr><th>官方注册入口</th><td colspan="3"><a href={brand.registerUrl} target="_blank" rel="nofollow sponsored noopener noreferrer">{brand.registerUrl}</a></td></tr>
+                  <tr><th>套餐信息</th><td>{brand.plansSummary}</td><th>价格结构</th><td>{brand.priceSummary}</td></tr>
+                  <tr><th>流量规格</th><td>{brand.monthlyTraffic}</td><th>流量周期</th><td>{brand.trafficCycle}</td></tr>
+                  <tr><th>节点倍率</th><td>{brand.multiplier}</td><th>线路类型</th><td>{brand.lineType}</td></tr>
+                  <tr><th>节点地区</th><td colspan="3">{brand.nodeRegions}</td></tr>
+                  <tr><th>协议支持</th><td colspan="3">{brand.protocols.join(' / ')}</td></tr>
+                  <tr><th>客户端兼容</th><td colspan="3">{brand.clients.join(' / ')}</td></tr>
+                  <tr><th>Clash 适配</th><td colspan="3">{brand.clashCompatible ? `支持 — ${brand.clashNotes}` : '待核实'}</td></tr>
+                  <tr><th>适用场景</th><td colspan="3">{brand.useCases.join('、')}</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="glass-panel panel-pad prose-tech">
+            <h2>三、套餐选择说明与使用注意事项</h2>
+            <p>
+              在选购 <strong>{brand.name}</strong> 套餐前，建议优先遵循“短周期试错”原则：首次注册建议选择支持月付的基础档位，在您的本地宽带（电信/联通/移动）晚高峰时段实测 3 至 7 天，确认节点延迟与连接稳定性符合预期后再考虑长期续费。
+            </p>
+            <h3>核心特点</h3>
+            <ul>
+              {brand.features.map((feat) => (
+                <li>{feat}</li>
+              ))}
+            </ul>
+            <h3>使用注意事项与局限</h3>
+            <ul>
+              {brand.limitations.map((lim) => (
+                <li>{lim}</li>
+              ))}
+            </ul>
+
+            {brand.isFeaturedPrimary && (
+              <>
+                <h2>四、为什么边缘节点是本站唯一重点主推品牌？</h2>
+                <p>
+                  <strong>边缘节点（EdgeNova）</strong>是 <code>airportclash.blog</code> 在当前周期内唯一授予全站重点主推位置的品牌。我们将其作为主推，主要基于其对 <strong>Clash Verge Rev / Mihomo 内核</strong> 的配置友好度、多周期灵活选择（支持短周期低成本试错）以及清晰的控制台交互体验。
+                </p>
+                <blockquote>
+                  <strong>透明声明：</strong>主推地位体现的是商业合作与新手推荐优先级，而非虚构的“测速 100 分”。我们仍建议所有用户先从最短周期套餐入手，在您的真实宽带（电信/联通/移动）与常用时段下完成实测，再决定是否长期续费。
+                </blockquote>
+                <h3>边缘节点快速接入 Clash 步骤</h3>
+                <ol>
+                  <li>通过上方官方入口完成账号注册并登录控制台。</li>
+                  <li>根据需求选购基础或周期套餐后，在首页找到「一键导入 Clash」或复制「Clash 订阅链接」。</li>
+                  <li>打开 <a href="/articles/clash-verge-rev-guide/">Clash Verge Rev</a>，进入「订阅」页面粘贴链接并更新。</li>
+                  <li>在「代理」页面选择低延迟节点，建议开启「规则模式（Rule）」与「TUN 模式（按需）」。</li>
+                </ol>
+              </>
+            )}
+
+            <h2>{brand.isFeaturedPrimary ? '五' : '四'}、{brand.name} 常见问题（FAQ）与相关教程</h2>
+            <div class="faq-list">
+              {brand.faq.map((item) => (
+                <details class="faq-item" open>
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+            <p style="margin-top:16px;">
+              配套推荐阅读：<a href="/airport-recommendation/">2026—2027 机场推荐总览</a>、
+              <a href="/articles/clash-subscription-import/">机场订阅导入 Clash 教程</a>、
+              <a href="/articles/node-timeout-troubleshooting/">机场节点超时排查全流程</a>。
+            </p>
+
+            <h2>{brand.isFeaturedPrimary ? '六' : '五'}、品牌资料更新记录</h2>
+            <ul>
+              <li><strong>{brand.verifiedAt}</strong>：核验品牌官方注册入口、Clash 订阅兼容状态与基础档案字段；数据来源：{brand.dataSource}。</li>
+            </ul>
+          </section>
+        </div>
+
+        <aside class="brand-side-col">
+          <div class="glass-card-3d side-box">
+            <h3>Clash 配套教程</h3>
+            <ul class="side-links">
+              <li><a href="/articles/clash-verge-rev-guide/">Clash Verge Rev 完整安装教程</a></li>
+              <li><a href="/articles/clash-subscription-import/">机场订阅导入 Clash 步骤</a></li>
+              <li><a href="/articles/clash-tun-mode-guide/">TUN 模式与系统代理区别</a></li>
+              <li><a href="/articles/clash-node-timeout-fix/">节点超时与连接异常排查</a></li>
+            </ul>
+          </div>
+
+          <div class="glass-card-3d side-box">
+            <h3>其他收录品牌对比</h3>
+            <ul class="side-links">
+              {otherBrands.map((ob) => (
+                <li>
+                  <a href={`/brands/${ob.slug}/`}>
+                    #{String(ob.order).padStart(2, '0')} {ob.name}（{ob.englishName}）
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a href="/brands/" class="btn btn-glass btn-sm" style="width:100%;margin-top:12px;">
+              查看全部 12 家品牌 →
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.86rem;
+    color: var(--ink-subtle);
+    margin-bottom: 20px;
+  }
+
+  .brand-hero {
+    padding: 28px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+
+  .brand-hero.is-primary {
+    border: 2px solid rgba(255, 90, 54, 0.45);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(255, 246, 242, 0.94));
+  }
+
+  @media (min-width: 960px) {
+    .brand-hero {
+      grid-template-columns: 1.45fr 0.75fr;
+      padding: 34px;
+    }
+  }
+
+  .bh-head {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .bh-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .bh-code {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--ink-subtle);
+    font-weight: 700;
+  }
+
+  .bh-title {
+    margin: 0;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    font-weight: 900;
+    line-height: 1.25;
+  }
+
+  .bh-summary {
+    margin: 0 0 22px;
+    font-size: 1rem;
+    color: var(--ink-muted);
+    line-height: 1.75;
+  }
+
+  .bh-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .bh-meta-box {
+    padding: 20px;
+    border-radius: 16px;
+    background: rgba(244, 247, 251, 0.85);
+    border: 1px solid rgba(2, 132, 199, 0.14);
+  }
+
+  .bh-meta-box h3 {
+    margin: 0 0 12px;
+    font-size: 1rem;
+    font-weight: 800;
+  }
+
+  .bh-meta-box ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.86rem;
+    color: var(--ink-secondary);
+  }
+
+  .brand-content-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  @media (min-width: 1024px) {
+    .brand-content-grid {
+      grid-template-columns: 1fr 310px;
+      align-items: start;
+    }
+  }
+
+  .brand-main-col {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+  }
+
+  .panel-pad {
+    padding: 26px;
+  }
+
+  .panel-pad h2:first-child {
+    margin-top: 0;
+  }
+
+  .spec-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .spec-table th,
+  .spec-table td {
+    padding: 12px 14px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    text-align: left;
+  }
+
+  .spec-table th {
+    background: rgba(2, 132, 199, 0.06);
+    color: var(--ink-primary);
+    font-weight: 700;
+    width: 130px;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .faq-item {
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: rgba(244, 247, 251, 0.9);
+    border: 1px solid rgba(2, 132, 199, 0.14);
+  }
+
+  .faq-item summary {
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--ink-primary);
+  }
+
+  .faq-item p {
+    margin: 10px 0 0;
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+  }
+
+  .brand-side-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .side-box {
+    padding: 20px;
+  }
+
+  .side-box h3 {
+    margin: 0 0 12px;
+    font-size: 1.02rem;
+    font-weight: 800;
+  }
+
+  .side-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.9rem;
+  }
+</style>

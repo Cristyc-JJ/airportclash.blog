@@ -1,0 +1,31 @@
+url,title,category,current_zh_chars,current_faq_count,h2_count,h3_count,primary_keyword,search_intent,duplication_risk,todo_expansion
+/articles/airport-beginner-checklist/,新手购买机场前必查清单：下单前花 2 分钟核对这 6 件事,comparison,187,0,0,0,机场购买注意事项,机场购买注意事项深度解答,low,扩写至10000+字并补充15-25条FAQ
+/articles/airport-plans-comparison-guide/,机场套餐比较方法论：5 个维度看懂不同机场定价背后的真实差异,comparison,238,0,1,0,机场套餐对比,机场套餐对比深度解答,low,扩写至10000+字并补充15-25条FAQ
+/articles/airport-recommend-complete-guide/,2026-2027机场推荐完整指南：从品牌核验到 Clash 稳定分流,pillar,1041,0,5,0,机场推荐,机场推荐深度解答,medium-overlap,扩写至10000+字并补充15-25条FAQ
+/articles/airport-vs-vpn-difference/,机场和 VPN 的区别：为什么 2026-2027 年技术用户更青睐机场 + Clash？,network,271,0,1,0,机场和 VPN 的区别,机场和 VPN 的区别深度解答,low,扩写至10000+字并补充15-25条FAQ
+/articles/annual-airport-risk-guide/,年付机场推荐：长期成本优化条件与年付前的 4 项安全核验,comparison,242,0,1,0,年付机场推荐,年付机场推荐深度解答,medium-overlap,扩写至10000+字并补充15-25条FAQ
+/articles/budget-airport-guide/,便宜机场推荐：如何辨别高性价比入门档与高风险超低价超售机场,comparison,276,0,2,0,便宜机场推荐,便宜机场推荐深度解答,low,扩写至10000+字并补充15-25条FAQ
+/articles/clash-airport-guide/,Clash机场推荐：为什么 Mihomo 内核用户需要挑对订阅格式,pillar,311,1,2,0,Clash机场推荐,Clash机场推荐深度解答,low,扩写至10000+字并补充15-25条FAQ
+/articles/clash-connected-no-internet/,Clash 连接成功但无法上网：常见 6 种原因与对应解决办法,clash,366,0,4,0,Clash连接成功但无法上网,Clash连接成功但无法上网深度解答,low,扩写至10000+字并补充15-25条FAQ
+/articles/clash-node-selection-guide/,Clash 节点选择指南：如何合理配置策略组实现无感切换,clash,210,0,1,0,Clash节点选择指南,Clash节点选择指南深度解答,low,扩写至10000+字并补充15-25条FAQ
+/articles/clash-node-timeout-fix/,Clash 节点超时怎么办：从系统时间到订阅域名的系统排查法,clash,430,0,5,0,Clash节点超时怎么办,Clash节点超时怎么办深度解答,medium-overlap,扩写至10000+字并补充15-25条FAQ
+/articles/clash-rule-mode-guide/,Clash 规则模式教程：彻底搞懂 Rule 分流、Global 全局与 Direct 直连,clash,415,2,3,0,规则模式,规则模式深度解答,low,扩写至10000+字并补充15-25条FAQ
+/articles/clash-subscription-import/,机场订阅怎么导入 Clash：完整实操步骤与常见导入报错解决,clash,416,1,3,0,机场订阅导入 Clash,机场订阅导入 Clash深度解答,low,扩写至10000+字并补充15-25条FAQ
+/articles/clash-tun-mode-guide/,TUN 模式详解：什么时候需要开启 Clash TUN 模式，以及如何正确配置,clash,392,0,3,0,TUN 模式,TUN 模式深度解答,low,扩写至10000+字并补充15-25条FAQ
+/articles/clash-usage-guide/,Clash 使用教程：2026-2027 桌面端与移动端完整配置流程,clash,358,1,3,0,Clash 教程,Clash 教程深度解答,low,扩写至10000+字并补充15-25条FAQ
+/articles/clash-verge-rev-guide/,Clash Verge Rev 教程：2026—2027 桌面端部署、服务模式、TUN 与机场订阅配置全指南,clash,3516,15,7,18,Clash Verge Rev机场订阅,Clash Verge Rev机场订阅深度解答,low,扩写至10000+字并补充15-25条FAQ
+/articles/cost-effective-airport-guide/,性价比机场推荐：算清真实流量单价，避开低价超售与高倍率陷阱,pillar,404,0,3,0,性价比机场推荐,性价比机场推荐深度解答,low,扩写至10000+字并补充15-25条FAQ
+/articles/dedicated-line-airport-guide/,专线机场推荐：看懂跨境专线价值，判断自己是否真的需要专线,comparison,267,2,2,0,专线机场推荐,专线机场推荐深度解答,low,扩写至10000+字并补充15-25条FAQ
+/articles/dns-troubleshooting-guide/,DNS 异常排查：Clash 开启后域名无法解析或国内网站变慢的修复指南,network,212,0,1,0,DNS 故障排查,DNS 故障排查深度解答,low,扩写至10000+字并补充15-25条FAQ
+/articles/easy-to-use-airport-guide/,好用机场推荐：如何挑选上手门槛低、日常省心的机场服务,pillar,298,0,2,0,好用机场推荐,好用机场推荐深度解答,low,扩写至10000+字并补充15-25条FAQ
+/articles/high-speed-airport-guide/,高速机场推荐：影响实际速率的关键链路与本地优化指南,pillar,501,1,3,0,高速机场推荐,高速机场推荐深度解答,low,扩写至10000+字并补充15-25条FAQ
+/articles/high-traffic-airport-guide/,大流量机场推荐：重度消耗用户的倍率避坑与 Clash 省流配置,comparison,210,0,1,0,大流量机场推荐,大流量机场推荐深度解答,low,扩写至10000+字并补充15-25条FAQ
+/articles/iplc-vs-iepl-guide/,IPLC 和 IEPL 机场线路有什么区别？一文看懂跨境专线、BGP 中转与普通直连,network,3477,18,6,15,机场IPLC线路,机场IPLC线路深度解答,low,扩写至10000+字并补充15-25条FAQ
+/articles/mihomo-core-guide/,Mihomo 使用指南：理解 Clash 现代内核的工作原理与进阶配置,clash,286,0,2,0,Mihomo 教程,Mihomo 教程深度解答,low,扩写至10000+字并补充15-25条FAQ
+/articles/monthly-vs-annual-plans/,机场月付和年付怎么选择？2026—2027 计费周期对比与长期风险控制指南,comparison,3174,16,5,15,机场月付和年付对比,机场月付和年付对比深度解答,medium-overlap,扩写至10000+字并补充15-25条FAQ
+/articles/node-latency-explained/,节点延迟是什么：为什么 Ping 值很低，网页打开依然很慢？,network,297,0,2,0,节点延迟是什么,节点延迟是什么深度解答,low,扩写至10000+字并补充15-25条FAQ
+/articles/node-timeout-troubleshooting/,机场节点超时与连接失败排查全流程：从本地网络到机场订阅的 6 层诊断法,network,3501,15,4,21,机场连接失败,机场连接失败深度解答,medium-overlap,扩写至10000+字并补充15-25条FAQ
+/articles/shadowrocket-vs-clash/,Shadowrocket（小火箭）与Clash有什么区别？多端协同如何搭配机场订阅,clash,6550,21,10,26,Shadowrocket与Clash区别,Shadowrocket与Clash区别深度解答,low,扩写至10000+字并补充15-25条FAQ
+/articles/stable-airport-guide/,稳定机场推荐：如何系统评估机场的长期稳定性与容灾能力,pillar,504,0,2,0,稳定机场推荐,稳定机场推荐深度解答,low,扩写至10000+字并补充15-25条FAQ
+/articles/streaming-ai-unlock-guide/,机场地区节点策略组配置指南：如何锁定固定地区节点防止 IP 频繁跳变,clash,391,1,2,0,机场节点切换,机场节点切换深度解答,low,扩写至10000+字并补充15-25条FAQ
+/articles/subscription-update-failed-fix/,订阅更新失败怎么办：4 种常见订阅拉取异常的快速解决方法,network,330,0,4,0,订阅更新失败怎么办,订阅更新失败怎么办深度解答,low,扩写至10000+字并补充15-25条FAQ

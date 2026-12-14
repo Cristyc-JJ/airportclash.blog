@@ -1,0 +1,225 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+
+const planTypes = [
+  {
+    type: '月付套餐',
+    badge: '新手首选',
+    traffic: '常见 100GB - 300GB / 月',
+    multiplier: '常规 1x，部分专线 1.5x–2x',
+    line: '中转 / IEPL / IPLC 混合',
+    scene: '首次验证本地宽带兼容性、短期出差或低风险试错',
+  },
+  {
+    type: '年付套餐',
+    badge: '长期折扣',
+    traffic: '按月重置或年度总配额',
+    multiplier: '通常与同档月付一致',
+    line: '中转 / 专线架构',
+    scene: '已稳定使用 1–2 个月且确认本地三网适配的长期用户',
+  },
+  {
+    type: '一次性 / 不限时流量包',
+    badge: '低频备用',
+    traffic: '买断固定总流量（用完即止）',
+    multiplier: '需特别留意高倍率节点消耗',
+    line: '以中转线路为主，部分含专线',
+    scene: '平时极少使用，仅作备用订阅或低频查阅资料',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: 'https://airportclash.blog/' },
+      { '@type': 'ListItem', position: 2, name: '套餐与线路比较中心', item: 'https://airportclash.blog/plans/' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="机场套餐与线路比较中心：月付、年付、一次性流量、倍率与 IPLC/IEPL 对比 | 机场clash"
+  description="客观梳理机场月付、年付、一次性流量套餐差异，解析流量倍率、IPLC/IEPL/中转线路架构与 12 家收录品牌参考入口。"
+  jsonLd={jsonLd}
+>
+  <section class="section-block">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <span>套餐与线路比较中心</span>
+      </nav>
+
+      <div class="section-header">
+        <h1 class="section-title">机场套餐周期与线路架构比较中心</h1>
+        <p class="section-desc">
+          不同机场套餐的真实成本取决于「付款周期 × 有效流量 ÷ 节点倍率」。本站不编造未核实的价格数字，下表为您梳理选购时的核心对比维度与 12 家收录品牌实时入口。
+        </p>
+      </div>
+
+      <!-- Plan Types Comparison -->
+      <div class="plans-cards">
+        {planTypes.map((p) => (
+          <article class="plan-card glass-card-3d">
+            <span class="pill pill-cyan">{p.badge}</span>
+            <h2>{p.type}</h2>
+            <dl>
+              <div><dt>流量额度</dt><dd>{p.traffic}</dd></div>
+              <div><dt>倍率规律</dt><dd>{p.multiplier}</dd></div>
+              <div><dt>常见线路</dt><dd>{p.line}</dd></div>
+              <div><dt>适用场景</dt><dd>{p.scene}</dd></div>
+            </dl>
+          </article>
+        ))}
+      </div>
+
+      <!-- 12 Brands Comparison Table -->
+      <div class="glass-panel table-panel">
+        <h2>12 家收录品牌套餐与线路核验总表</h2>
+        <p class="tp-note">说明：因机场价格与活动档位实时调整，未公开或需登录后查看的字段标为「待核实」，请点击官网入口核对实时报价。</p>
+        <div class="table-scroll">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>序号</th>
+                <th>品牌名称</th>
+                <th>套餐周期</th>
+                <th>线路类型</th>
+                <th>倍率说明</th>
+                <th>Clash 兼容</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              {BRANDS.map((b) => (
+                <tr class:list={[{ 'is-primary-tr': b.isFeaturedPrimary }]}>
+                  <td><code>#{String(b.order).padStart(2, '0')}</code></td>
+                  <td>
+                    <a href={`/brands/${b.slug}/`}><strong>{b.name}</strong></a>
+                    {b.isFeaturedPrimary && <span class="pill pill-coral" style="margin-left:6px;">主推</span>}
+                  </td>
+                  <td>{b.trafficCycle}</td>
+                  <td>{b.lineType}</td>
+                  <td>{b.multiplier}</td>
+                  <td>{b.clashCompatible ? '支持' : '待核实'}</td>
+                  <td>
+                    <div class="tbl-btns">
+                      <a href={`/brands/${b.slug}/`} class="btn btn-glass btn-sm">档案</a>
+                      <a href={b.registerUrl} target="_blank" rel="nofollow sponsored noopener noreferrer" class="btn btn-primary btn-sm">官网 ↗</a>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.86rem;
+    color: var(--ink-subtle);
+    margin-bottom: 20px;
+  }
+
+  .plans-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  @media (min-width: 900px) {
+    .plans-cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .plan-card {
+    padding: 24px;
+  }
+
+  .plan-card h2 {
+    margin: 12px 0 14px;
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+
+  .plan-card dl {
+    margin: 0;
+    display: grid;
+    gap: 10px;
+    font-size: 0.89rem;
+  }
+
+  .plan-card dl div {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 8px;
+  }
+
+  .plan-card dt {
+    font-weight: 700;
+    color: var(--ink-subtle);
+  }
+
+  .plan-card dd {
+    margin: 0;
+    color: var(--ink-secondary);
+  }
+
+  .table-panel {
+    padding: 26px;
+  }
+
+  .table-panel h2 {
+    margin: 0 0 8px;
+    font-size: 1.35rem;
+    font-weight: 800;
+  }
+
+  .tp-note {
+    margin: 0 0 18px;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+
+  .compare-table {
+    width: 100%;
+    min-width: 780px;
+    border-collapse: collapse;
+    font-size: 0.89rem;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    text-align: left;
+  }
+
+  .compare-table th {
+    background: rgba(2, 132, 199, 0.06);
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .is-primary-tr {
+    background: rgba(255, 90, 54, 0.05);
+  }
+
+  .tbl-btns {
+    display: flex;
+    gap: 6px;
+  }
+</style>

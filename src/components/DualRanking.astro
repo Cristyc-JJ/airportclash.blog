@@ -1,0 +1,965 @@
+---
+import { BRANDS, PRIMARY_BRAND, SECONDARY_BRANDS } from '../data/brands';
+import BrandMonogram from './BrandMonogram.astro';
+
+const starNodes = SECONDARY_BRANDS.map((b, i) => {
+  const isInner = i < 5;
+  const angle = isInner ? -90 + i * (360 / 5) : -60 + (i - 5) * (360 / 6);
+  const rad = (angle * Math.PI) / 180;
+  const r = isInner ? 28.5 : 44.5;
+  const x = 50 + r * Math.cos(rad);
+  const y = 50 + r * Math.sin(rad);
+  return { ...b, x: x.toFixed(1), y: y.toFixed(1), isInner };
+});
+---
+
+<section id="dual-ranking" class="section-block">
+  <div class="container">
+    <div class="section-header reveal-up">
+      <h2 class="section-title">环绕式榜单 + 直列式榜单</h2>
+      <p class="section-desc">
+        采用「环绕式节点榜单」与「直列式信息榜单」双结构呈现：<strong>边缘节点</strong>为全站唯一重点商业主推品牌，其余 11 家按收录顺序分布于外围轨道。收录顺序不代表客观性能排名，本站不伪造测速评分。
+      </p>
+    </div>
+
+    <!-- A. 环绕式榜单 -->
+    <div class="starmap-shell glass-panel reveal-up">
+      <div class="sm-topbar">
+        <span class="pill pill-cyan">A · 环绕式榜单</span>
+        <span class="sm-hint">悬停或点击轨道节点，实时预览品牌档案与接入参数</span>
+      </div>
+
+      <div class="starmap-grid">
+        <!-- Star-Map Interactive Canvas (Desktop / Tablet >= 640px) -->
+        <div class="starmap-stage" id="starmap-stage">
+          <div class="sm-ring sm-ring-outer" aria-hidden="true"></div>
+          <div class="sm-ring sm-ring-inner" aria-hidden="true"></div>
+          <div class="sm-sweep" aria-hidden="true"></div>
+
+          <!-- Energy Beams SVG -->
+          <svg class="sm-beams" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="sm-beam-grad" x1="0" y1="0" x2="500" y2="500">
+                <stop offset="0%" stop-color="#59C3FF" stop-opacity="0.6" />
+                <stop offset="100%" stop-color="#8F7CFF" stop-opacity="0.4" />
+              </linearGradient>
+            </defs>
+            {starNodes.map((n) => (
+              <line
+                x1="250"
+                y1="250"
+                x2={Number(n.x) * 5}
+                y2={Number(n.y) * 5}
+                stroke="url(#sm-beam-grad)"
+                stroke-width="1.2"
+                stroke-dasharray="4 4"
+                opacity="0.45"
+              />
+            ))}
+          </svg>
+
+          <!-- Center Core: #01 边缘节点 -->
+          <button
+            type="button"
+            class="sm-center-node is-selected"
+            data-brand-slug={PRIMARY_BRAND.slug}
+            aria-label={`选择 ${PRIMARY_BRAND.name}`}
+          >
+            <img src={PRIMARY_BRAND.logoUrl} alt={`${PRIMARY_BRAND.name} Logo`} width="36" height="36" class="sm-center-logo" />
+            <span class="sm-core-tag">主推 #01</span>
+            <strong>{PRIMARY_BRAND.name}</strong>
+            <small>{PRIMARY_BRAND.englishName}</small>
+          </button>
+
+          <!-- 11 Orbiting Nodes -->
+          {starNodes.map((b) => (
+            <button
+              type="button"
+              class="sm-sat-node"
+              style={`left:${b.x}%;top:${b.y}%;--sat-color:${b.accentColor};`}
+              data-brand-slug={b.slug}
+              aria-label={`选择 ${b.name}`}
+            >
+              <img src={b.logoUrl} alt={`${b.name} Logo`} width="18" height="18" class="sm-sat-logo" />
+              <span class="sm-sat-name">{b.name}</span>
+            </button>
+          ))}
+        </div>
+
+        <!-- Mobile Swipeable Tech Card Carousel (< 640px) -->
+        <div class="mobile-swipe-wrap" aria-label="移动端横向滑动品牌卡片">
+          <div class="msw-hint">左右滑动切换品牌预览卡片 →</div>
+          <div class="mobile-swipe-track">
+            {BRANDS.map((b) => (
+              <button
+                type="button"
+                class:list={['msw-card', { 'is-selected': b.isFeaturedPrimary }]}
+                data-brand-slug={b.slug}
+              >
+                <div class="msw-top">
+                  <img src={b.logoUrl} alt={`${b.name} Logo`} width="28" height="28" />
+                  <span class="msw-num">#{String(b.order).padStart(2, '0')}</span>
+                </div>
+                <strong>{b.name}</strong>
+                <small>{b.lineType}</small>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Live Telemetry Inspector -->
+        <div class="sm-inspector glass-card-3d" id="radar-inspector">
+          <div class="insp-top">
+            <span class="pill pill-coral" id="insp-badge">{PRIMARY_BRAND.featuredLabel}</span>
+            <span class="insp-code" id="insp-code">{PRIMARY_BRAND.code}</span>
+          </div>
+          <div class="insp-title-row">
+            <img id="insp-logo" src={PRIMARY_BRAND.logoUrl} alt={`${PRIMARY_BRAND.name} Logo`} width="46" height="46" class="insp-logo" />
+            <div>
+              <h3 class="insp-title" id="insp-title">
+                {PRIMARY_BRAND.name} <span class="insp-en">({PRIMARY_BRAND.englishName})</span>
+              </h3>
+              <span class="insp-sub-note">点击下方按钮查看完整核验档案</span>
+            </div>
+          </div>
+
+          <p class="insp-summary" id="insp-summary">{PRIMARY_BRAND.summary}</p>
+
+          <dl class="insp-specs">
+            <div>
+              <dt>线路架构</dt>
+              <dd id="insp-line">{PRIMARY_BRAND.lineType}</dd>
+            </div>
+            <div>
+              <dt>套餐周期</dt>
+              <dd id="insp-cycle">{PRIMARY_BRAND.trafficCycle}</dd>
+            </div>
+            <div>
+              <dt>Clash 兼容</dt>
+              <dd id="insp-clash">{PRIMARY_BRAND.clashNotes}</dd>
+            </div>
+          </dl>
+
+          <div class="insp-actions">
+            <a id="insp-detail-link" href={`/brands/${PRIMARY_BRAND.slug}/`} class="btn btn-primary btn-sm">
+              查看品牌详情
+            </a>
+            <a
+              id="insp-reg-link"
+              href={PRIMARY_BRAND.registerUrl}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
+              class="btn btn-coral btn-sm"
+            >
+              前往官网注册 ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- B. 直列式榜单升级：科技感纵向信息榜单 -->
+    <div class="linear-section reveal-up">
+      <div class="linear-topbar">
+        <span class="pill pill-violet">B · 直列式榜单（12 家收录全览）</span>
+        <span class="linear-disclaimer">披露：边缘节点为唯一重点主推品牌，#02–#12 按收录顺序展示，不构成客观测速排名</span>
+      </div>
+
+      <!-- #01 边缘节点 独立强化版块 -->
+      <article class="primary-spotlight glass-panel">
+        <div class="ps-glow-bar" aria-hidden="true"></div>
+        <div class="ps-head">
+          <div class="ps-rank-badge">
+            <span class="ps-num">#01</span>
+            <span class="pill pill-coral">全站唯一重点商业主推</span>
+          </div>
+          <span class="ps-code">{PRIMARY_BRAND.code} · {PRIMARY_BRAND.verifiedAt} 核验</span>
+        </div>
+
+        <div class="ps-body">
+          <div class="ps-brand-col">
+            <BrandMonogram
+              monogram={PRIMARY_BRAND.monogram}
+              accentColor={PRIMARY_BRAND.accentColor}
+              logoUrl={PRIMARY_BRAND.logoUrl}
+              name={PRIMARY_BRAND.name}
+              size={64}
+              isPrimary={true}
+            />
+            <div>
+              <h3 class="ps-title">
+                <a href={`/brands/${PRIMARY_BRAND.slug}/`}>{PRIMARY_BRAND.name}</a>
+                <span class="ps-en">{PRIMARY_BRAND.englishName}</span>
+              </h3>
+              <p class="ps-tagline">{PRIMARY_BRAND.summary}</p>
+              <div class="ps-tags">
+                {PRIMARY_BRAND.useCases.map((tag) => (
+                  <span class="pill pill-cyan">{tag}</span>
+                ))}
+                <span class="pill pill-mint">Clash / Mihomo 原生适配</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ps-specs-col">
+            <div class="ps-spec-box">
+              <span>套餐摘要</span>
+              <strong>{PRIMARY_BRAND.plansSummary}</strong>
+            </div>
+            <div class="ps-spec-box">
+              <span>线路摘要</span>
+              <strong>{PRIMARY_BRAND.lineType}</strong>
+            </div>
+          </div>
+
+          <div class="ps-cta-col">
+            <a
+              href={PRIMARY_BRAND.registerUrl}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
+              class="btn btn-coral"
+            >
+              前往边缘节点注册 ↗
+            </a>
+            <a href={`/brands/${PRIMARY_BRAND.slug}/`} class="btn btn-glass">
+              查看完整深度档案
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- #02 - #12 科技纵向列表 -->
+      <div class="tech-linear-list">
+        {SECONDARY_BRANDS.map((brand) => (
+          <article class="tech-row glass-card-3d">
+            <div class="tr-id">
+              <span class="tr-num">#{String(brand.order).padStart(2, '0')}</span>
+              <BrandMonogram
+                monogram={brand.monogram}
+                accentColor={brand.accentColor}
+                logoUrl={brand.logoUrl}
+                name={brand.name}
+                size={48}
+                isPrimary={false}
+              />
+            </div>
+
+            <div class="tr-main">
+              <div class="tr-title-line">
+                <h3 class="tr-name">
+                  <a href={`/brands/${brand.slug}/`}>{brand.name}</a>
+                </h3>
+                <span class="tr-en">{brand.englishName}</span>
+                <span class="pill pill-mint">Clash 兼容</span>
+              </div>
+              <p class="tr-desc">{brand.summary}</p>
+              <div class="tr-tags">
+                {brand.useCases.slice(0, 2).map((u) => (
+                  <span class="tr-chip">{u}</span>
+                ))}
+              </div>
+            </div>
+
+            <div class="tr-specs">
+              <div class="tr-spec">
+                <span>套餐摘要</span>
+                <strong>{brand.plansSummary}</strong>
+              </div>
+              <div class="tr-spec">
+                <span>线路摘要</span>
+                <strong>{brand.lineType}</strong>
+              </div>
+            </div>
+
+            <div class="tr-actions">
+              <a href={`/brands/${brand.slug}/`} class="btn btn-glass btn-sm">详情档案</a>
+              <a
+                href={brand.registerUrl}
+                target="_blank"
+                rel="nofollow sponsored noopener noreferrer"
+                class="btn btn-primary btn-sm"
+              >
+                官网注册 ↗
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ brandsData: BRANDS }} is:inline>
+  (() => {
+    const buttons = document.querySelectorAll('[data-brand-slug]');
+    const badgeEl = document.getElementById('insp-badge');
+    const codeEl = document.getElementById('insp-code');
+    const logoEl = document.getElementById('insp-logo');
+    const titleEl = document.getElementById('insp-title');
+    const summaryEl = document.getElementById('insp-summary');
+    const lineEl = document.getElementById('insp-line');
+    const cycleEl = document.getElementById('insp-cycle');
+    const clashEl = document.getElementById('insp-clash');
+    const detailLink = document.getElementById('insp-detail-link');
+    const regLink = document.getElementById('insp-reg-link');
+
+    const selectBrand = (slug) => {
+      const b = brandsData.find((item) => item.slug === slug);
+      if (!b) return;
+      buttons.forEach((btn) => {
+        btn.classList.toggle('is-selected', btn.getAttribute('data-brand-slug') === slug);
+      });
+      if (badgeEl) {
+        badgeEl.textContent = b.featuredLabel;
+        badgeEl.className = b.isFeaturedPrimary ? 'pill pill-coral' : 'pill pill-cyan';
+      }
+      if (codeEl) codeEl.textContent = b.code;
+      if (logoEl) {
+        logoEl.setAttribute('src', b.logoUrl);
+        logoEl.setAttribute('alt', `${b.name} Logo`);
+      }
+      if (titleEl) titleEl.innerHTML = `${b.name} <span class="insp-en">(${b.englishName})</span>`;
+      if (summaryEl) summaryEl.textContent = b.summary;
+      if (lineEl) lineEl.textContent = b.lineType;
+      if (cycleEl) cycleEl.textContent = b.trafficCycle;
+      if (clashEl) clashEl.textContent = b.clashNotes;
+      if (detailLink) detailLink.setAttribute('href', `/brands/${b.slug}/`);
+      if (regLink) regLink.setAttribute('href', b.registerUrl);
+    };
+
+    buttons.forEach((btn) => {
+      const slug = btn.getAttribute('data-brand-slug');
+      if (!slug) return;
+      btn.addEventListener('click', () => selectBrand(slug));
+      btn.addEventListener('mouseenter', () => {
+        if (window.innerWidth >= 768) selectBrand(slug);
+      });
+    });
+  })();
+</script>
+
+<style>
+  /* Star-Map Shell */
+  .starmap-shell {
+    padding: 24px;
+    margin-bottom: 42px;
+  }
+
+  @media (min-width: 768px) {
+    .starmap-shell {
+      padding: 34px;
+    }
+  }
+
+  .sm-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+
+  .sm-hint {
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+  }
+
+  .starmap-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  @media (min-width: 1040px) {
+    .starmap-grid {
+      grid-template-columns: 1.06fr 0.94fr;
+    }
+  }
+
+  .starmap-stage {
+    position: relative;
+    width: min(100%, 490px);
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, rgba(89, 195, 255, 0.14) 0%, rgba(143, 124, 255, 0.06) 45%, rgba(255, 255, 255, 0.45) 75%);
+    border: 1px solid rgba(89, 195, 255, 0.28);
+    box-shadow: inset 0 0 48px rgba(89, 195, 255, 0.14);
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .starmap-stage {
+      display: block;
+    }
+  }
+
+  .sm-ring {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .sm-ring-inner {
+    width: 57%;
+    height: 57%;
+    border: 1.5px dashed rgba(89, 195, 255, 0.45);
+  }
+
+  .sm-ring-outer {
+    width: 89%;
+    height: 89%;
+    border: 1.5px solid rgba(143, 124, 255, 0.25);
+  }
+
+  .sm-sweep {
+    position: absolute;
+    inset: 5%;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, rgba(89, 195, 255, 0.18), transparent 60deg);
+    animation: sweepSpin 11s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes sweepSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .sm-beams {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .sm-center-node {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 2px solid var(--coral-orange);
+    background: radial-gradient(circle at 30% 30%, #ffffff, #fff4ef);
+    box-shadow: 0 14px 36px rgba(255, 107, 61, 0.3), 0 0 24px rgba(89, 195, 255, 0.24);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 5;
+    color: var(--ink-primary);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .sm-center-node:hover,
+  .sm-center-node.is-selected {
+    transform: translate(-50%, -50%) scale(1.06);
+    box-shadow: 0 0 0 6px rgba(255, 138, 87, 0.22), 0 18px 40px rgba(255, 107, 61, 0.36);
+  }
+
+  .sm-center-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    object-fit: contain;
+    margin-bottom: 3px;
+    background: #fff;
+  }
+
+  .sm-core-tag {
+    font-size: 0.62rem;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, var(--coral-orange), var(--coral-orange-deep));
+    padding: 1px 7px;
+    border-radius: 999px;
+    margin-bottom: 2px;
+  }
+
+  .sm-center-node strong {
+    font-size: 0.98rem;
+    font-weight: 900;
+  }
+
+  .sm-center-node small {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    color: var(--ink-muted);
+  }
+
+  .sm-sat-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(89, 195, 255, 0.28);
+    box-shadow: 0 6px 18px rgba(14, 23, 48, 0.08);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    cursor: pointer;
+    z-index: 4;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+
+  .sm-sat-node:hover,
+  .sm-sat-node.is-selected {
+    border-color: var(--sat-color);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--sat-color) 24%, transparent);
+    transform: translate(-50%, -50%) scale(1.09);
+    z-index: 6;
+  }
+
+  .sm-sat-logo {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    object-fit: contain;
+    background: #fff;
+  }
+
+  /* Mobile Swipeable Cards (< 640px) */
+  .mobile-swipe-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .mobile-swipe-wrap {
+      display: none;
+    }
+  }
+
+  .msw-hint {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+
+  .mobile-swipe-track {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .msw-card {
+    scroll-snap-align: start;
+    flex: 0 0 138px;
+    padding: 12px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(89, 195, 255, 0.28);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    text-align: left;
+    cursor: pointer;
+    color: var(--ink-primary);
+  }
+
+  .msw-card.is-selected {
+    border: 1.5px solid var(--coral-orange);
+    background: linear-gradient(150deg, #ffffff, #fff4ef);
+  }
+
+  .msw-top {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .msw-top img {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    object-fit: contain;
+  }
+
+  .msw-num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--ink-subtle);
+  }
+
+  .msw-card small {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    line-height: 1.35;
+  }
+
+  /* Inspector Card */
+  .sm-inspector {
+    padding: 24px;
+  }
+
+  .insp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .insp-code {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-subtle);
+  }
+
+  .insp-title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .insp-logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    object-fit: contain;
+    background: #ffffff;
+    border: 1px solid rgba(89, 195, 255, 0.25);
+    padding: 4px;
+    flex-shrink: 0;
+  }
+
+  .insp-title {
+    margin: 0;
+    font-size: 1.38rem;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+
+  .insp-title :global(.insp-en) {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .insp-sub-note {
+    font-size: 0.78rem;
+    color: var(--ink-subtle);
+  }
+
+  .insp-summary {
+    margin: 0 0 18px;
+    font-size: 0.93rem;
+    color: var(--ink-muted);
+    line-height: 1.72;
+  }
+
+  .insp-specs {
+    margin: 0 0 20px;
+    display: grid;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 16px;
+    background: rgba(238, 246, 251, 0.85);
+    border: 1px solid rgba(89, 195, 255, 0.2);
+  }
+
+  .insp-specs div {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 10px;
+    font-size: 0.86rem;
+  }
+
+  .insp-specs dt {
+    font-weight: 700;
+    color: var(--ink-subtle);
+  }
+
+  .insp-specs dd {
+    margin: 0;
+    color: var(--ink-primary);
+    font-weight: 600;
+  }
+
+  .insp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* B. Linear Tech Ranking */
+  .linear-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .linear-disclaimer {
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+
+  /* #01 EdgeNova Spotlight Panel */
+  .primary-spotlight {
+    position: relative;
+    padding: 26px;
+    margin-bottom: 20px;
+    border: 2px solid rgba(255, 138, 87, 0.58);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 244, 239, 0.94) 55%, rgba(238, 246, 251, 0.95) 100%);
+    box-shadow: 0 22px 54px -14px rgba(255, 107, 61, 0.24), 0 0 32px rgba(89, 195, 255, 0.16);
+    overflow: hidden;
+  }
+
+  .ps-glow-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--coral-orange), var(--ice-cyan), var(--digital-violet));
+  }
+
+  .ps-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .ps-rank-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ps-num {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--coral-orange-deep);
+  }
+
+  .ps-code {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  .ps-body {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .ps-body {
+      grid-template-columns: 1.45fr 1fr auto;
+    }
+  }
+
+  .ps-brand-col {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .ps-title {
+    margin: 0 0 6px;
+    font-size: 1.42rem;
+    font-weight: 900;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .ps-title a {
+    color: var(--ink-primary);
+  }
+
+  .ps-en {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .ps-tagline {
+    margin: 0 0 12px;
+    font-size: 0.94rem;
+    color: var(--ink-secondary);
+    line-height: 1.65;
+  }
+
+  .ps-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .ps-specs-col {
+    display: grid;
+    gap: 10px;
+  }
+
+  .ps-spec-box {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(89, 195, 255, 0.24);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .ps-spec-box span {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--ink-subtle);
+  }
+
+  .ps-spec-box strong {
+    font-size: 0.86rem;
+    color: var(--ink-primary);
+  }
+
+  .ps-cta-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* #02 - #12 Tech Linear Rows */
+  .tech-linear-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .tech-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 20px 22px;
+    align-items: center;
+  }
+
+  @media (min-width: 980px) {
+    .tech-row {
+      grid-template-columns: 108px 1.3fr 1.05fr auto;
+    }
+  }
+
+  .tr-id {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .tr-num {
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--digital-violet-deep);
+  }
+
+  .tr-title-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+
+  .tr-name {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 800;
+  }
+
+  .tr-name a {
+    color: var(--ink-primary);
+  }
+
+  .tr-en {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-subtle);
+  }
+
+  .tr-desc {
+    margin: 0 0 8px;
+    font-size: 0.87rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  .tr-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tr-chip {
+    font-size: 0.73rem;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(89, 195, 255, 0.12);
+    color: #0369a1;
+  }
+
+  .tr-specs {
+    display: grid;
+    gap: 8px;
+  }
+
+  .tr-spec {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .tr-spec span {
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: var(--ink-subtle);
+  }
+
+  .tr-spec strong {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+  }
+
+  .tr-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>

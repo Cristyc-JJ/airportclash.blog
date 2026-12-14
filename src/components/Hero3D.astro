@@ -1,0 +1,799 @@
+---
+import { PRIMARY_BRAND, SECONDARY_BRANDS } from '../data/brands';
+
+const cockpitRingNodes = SECONDARY_BRANDS.map((b, idx) => {
+  const angle = -78 + idx * (360 / SECONDARY_BRANDS.length);
+  const rad = (angle * Math.PI) / 180;
+  // Elliptical 3D projection coordinates in percentage
+  const rx = idx % 2 === 0 ? 44 : 36;
+  const ry = idx % 2 === 0 ? 39 : 31;
+  const x = 50 + rx * Math.cos(rad);
+  const y = 50 + ry * Math.sin(rad);
+  return { ...b, x: x.toFixed(1), y: y.toFixed(1), delay: (idx * -0.45).toFixed(2) };
+});
+---
+
+<section class="hero-cockpit">
+  <!-- Volumetric Background Aura & Canvas Particle Constellation -->
+  <div class="hero-space-bg" aria-hidden="true">
+    <canvas id="hero-particle-canvas"></canvas>
+    <div class="aura-orb aura-cyan"></div>
+    <div class="aura-orb aura-violet"></div>
+    <div class="aura-orb aura-mint"></div>
+    <div class="aura-orb aura-coral"></div>
+  </div>
+
+  <div class="container hero-layout">
+    <!-- Left Column: Command Editorial Deck -->
+    <div class="hero-deck">
+      <div class="hero-pill-row">
+        <span class="pill pill-cyan">
+          <span class="live-beacon"></span>
+          2026—2027 实时核验
+        </span>
+        <span class="pill pill-violet">机场clash · Clash 推荐与教程</span>
+      </div>
+
+      <h1 class="hero-h1">
+        <span class="h1-year">2026—2027</span>
+        <span class="h1-primary-focus">机场推荐</span>总览：<br />
+        <span class="h1-tier-sub">
+          高速、稳定、性价比机场与 <span class="h1-clash-accent">Clash</span> 节点选择指南
+        </span>
+      </h1>
+
+      <p class="hero-subtitle">
+        围绕品牌、套餐、线路、节点地区和 Clash 使用场景，整理适合日常使用的机场推荐参考，帮助用户更高效地完成选择与配置。
+      </p>
+
+      <!-- Tech Frosted Search Bar -->
+      <form action="/search/" method="get" class="hero-tech-search" role="search">
+        <svg class="hts-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          type="search"
+          name="q"
+          placeholder="检索 12 家机场品牌、Clash Verge Rev 教程或 IPLC 线路..."
+          aria-label="搜索机场品牌、Clash 教程或线路知识"
+        />
+        <button type="submit" class="btn btn-primary btn-sm hts-btn">智能检索</button>
+      </form>
+
+      <!-- Strict 3-Tier CTA Hierarchy -->
+      <div class="hero-cta-row">
+        <a href="#dual-ranking" class="btn btn-primary">
+          查看机场推荐
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
+        <a href={`/brands/${PRIMARY_BRAND.slug}/`} class="btn btn-coral">
+          边缘节点重点推荐
+        </a>
+        <a href="/clash/" class="btn btn-glass">
+          Clash 教程专区
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Column: 3D Orbital Core Cabin × Data Star-Rings -->
+    <div class="cockpit-viewport">
+      <div class="cockpit-3d-rig" id="cockpit-3d-rig">
+        <!-- Energy Ripples -->
+        <div class="energy-wave wave-1" aria-hidden="true"></div>
+        <div class="energy-wave wave-2" aria-hidden="true"></div>
+
+        <!-- 3 Tilted Elliptical 3D Orbital Rings (Back / Mid / Front depth) -->
+        <div class="star-ring ring-depth-back" aria-hidden="true"></div>
+        <div class="star-ring ring-depth-mid" aria-hidden="true"></div>
+        <div class="star-ring ring-depth-front" aria-hidden="true"></div>
+
+        <!-- SVG Energy Flow Connectors -->
+        <svg class="cockpit-beams" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="beam-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#59C3FF" stop-opacity="0.55" />
+              <stop offset="50%" stop-color="#8F7CFF" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#FF8A57" stop-opacity="0.55" />
+            </linearGradient>
+          </defs>
+          {cockpitRingNodes.map((n) => (
+            <line
+              x1="250"
+              y1="250"
+              x2={Number(n.x) * 5}
+              y2={Number(n.y) * 5}
+              stroke="url(#beam-grad)"
+              stroke-width="1.1"
+              stroke-dasharray="4 5"
+              opacity="0.48"
+            />
+          ))}
+        </svg>
+
+        <!-- Central Volumetric Energy Core: EdgeNova (Absolute Visual Focal Anchor) -->
+        <a href={`/brands/${PRIMARY_BRAND.slug}/`} class="core-capsule" aria-label="边缘节点重点推荐">
+          <div class="core-halo" aria-hidden="true"></div>
+          <div class="core-sphere">
+            <img
+              src={PRIMARY_BRAND.logoUrl}
+              alt={`${PRIMARY_BRAND.name} Logo`}
+              width="48"
+              height="48"
+              class="core-emblem"
+            />
+            <span class="core-pill">唯一重点主推</span>
+            <strong class="core-title">{PRIMARY_BRAND.name}</strong>
+            <span class="core-sub">{PRIMARY_BRAND.englishName} · #01</span>
+          </div>
+        </a>
+
+        <!-- 11 Peripheral Orbiting Brand Nodes -->
+        {cockpitRingNodes.map((node) => (
+          <a
+            href={`/brands/${node.slug}/`}
+            class="orbit-sat"
+            style={`left:${node.x}%;top:${node.y}%;animation-delay:${node.delay}s;--sat-tint:${node.accentColor};`}
+            title={`${node.name} (${node.englishName})`}
+          >
+            <img src={node.logoUrl} alt={`${node.name} Logo`} width="18" height="18" class="os-img" />
+            <span class="os-name">{node.name}</span>
+          </a>
+        ))}
+
+        <!-- Restrained 3D Foreground Telemetry Chips -->
+        <div class="hud-chip hud-top-right glass-panel">
+          <span class="hud-k">支持协议</span>
+          <span class="hud-v">VLESS · Trojan · SS</span>
+        </div>
+        <div class="hud-chip hud-bottom-left glass-panel">
+          <span class="hud-k">Clash 客户端</span>
+          <span class="hud-v">Clash Verge Rev / Mihomo</span>
+        </div>
+      </div>
+
+      <!-- Mobile Vertical Core Companion Strip (Visible < 640px) -->
+      <div class="mobile-sat-rack">
+        <div class="msr-label">外围收录节点（点击查看档案）</div>
+        <div class="msr-chips">
+          {SECONDARY_BRANDS.map((b) => (
+            <a href={`/brands/${b.slug}/`} class="msr-chip">
+              <img src={b.logoUrl} alt={`${b.name} Logo`} width="16" height="16" />
+              <span>{b.name}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-cockpit {
+    position: relative;
+    padding-block: 44px 72px;
+    overflow: hidden;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-cockpit {
+      padding-block: 68px 92px;
+    }
+  }
+
+  .hero-space-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  #hero-particle-canvas {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.85;
+  }
+
+  .aura-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    animation: driftOrb 16s ease-in-out infinite alternate;
+  }
+
+  .aura-cyan {
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(89, 195, 255, 0.36), transparent 70%);
+    top: -110px;
+    left: -80px;
+  }
+
+  .aura-violet {
+    width: 460px;
+    height: 460px;
+    background: radial-gradient(circle, rgba(143, 124, 255, 0.28), transparent 70%);
+    top: -40px;
+    right: -80px;
+    animation-delay: -5s;
+  }
+
+  .aura-mint {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(63, 224, 197, 0.24), transparent 70%);
+    bottom: -70px;
+    left: 42%;
+    animation-delay: -9s;
+  }
+
+  .aura-coral {
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(255, 138, 87, 0.22), transparent 70%);
+    bottom: 15%;
+    right: 16%;
+    animation-delay: -12s;
+  }
+
+  @keyframes driftOrb {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(28px, -20px) scale(1.08); }
+  }
+
+  .hero-layout {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 44px;
+    align-items: center;
+  }
+
+  @media (min-width: 1040px) {
+    .hero-layout {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+    }
+  }
+
+  .hero-deck,
+  .cockpit-viewport {
+    min-width: 0;
+  }
+
+  .hero-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .live-beacon {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--neon-mint-deep);
+    box-shadow: 0 0 0 0 rgba(63, 224, 197, 0.7);
+    animation: beaconPulse 2.2s infinite;
+  }
+
+  @keyframes beaconPulse {
+    0% { box-shadow: 0 0 0 0 rgba(63, 224, 197, 0.65); }
+    70% { box-shadow: 0 0 0 9px rgba(63, 224, 197, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(63, 224, 197, 0); }
+  }
+
+  .hero-h1 {
+    margin: 0 0 18px;
+    font-family: var(--font-display);
+    font-size: clamp(2.05rem, 4.1vw, 3.35rem);
+    font-weight: 900;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+  }
+
+  .h1-year {
+    font-weight: 700;
+    color: var(--ink-secondary);
+    margin-right: 6px;
+  }
+
+  .h1-primary-focus {
+    background: linear-gradient(125deg, #0ea5e9 0%, #7c69ef 52%, #ff6b3d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-right: 4px;
+  }
+
+  .h1-tier-sub {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: clamp(1.38rem, 2.7vw, 2.15rem);
+    font-weight: 700;
+    color: var(--ink-secondary);
+    line-height: 1.32;
+  }
+
+  .h1-clash-accent {
+    color: var(--digital-violet-deep);
+    font-weight: 900;
+  }
+
+  .hero-subtitle {
+    margin: 0 0 24px;
+    font-size: 1.05rem;
+    line-height: 1.78;
+    color: var(--ink-muted);
+    max-width: 620px;
+  }
+
+  /* Tech Search Bar */
+  .hero-tech-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 6px 6px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(89, 195, 255, 0.36);
+    box-shadow:
+      0 14px 34px -10px rgba(89, 195, 255, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    margin-bottom: 24px;
+    max-width: 600px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .hero-tech-search:focus-within {
+    border-color: var(--digital-violet);
+    box-shadow:
+      0 16px 38px -10px rgba(143, 124, 255, 0.32),
+      0 0 0 4px rgba(89, 195, 255, 0.14);
+  }
+
+  .hts-icon {
+    color: var(--ice-cyan-deep);
+    flex-shrink: 0;
+  }
+
+  .hero-tech-search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    font-size: 0.94rem;
+    color: var(--ink-primary);
+    outline: none;
+  }
+
+  .hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* ==========================================================================
+     3D Orbital Command Cockpit (Right Stage)
+     ========================================================================== */
+  .cockpit-viewport {
+    perspective: 1400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .cockpit-3d-rig {
+    position: relative;
+    width: min(100%, 500px);
+    aspect-ratio: 1 / 1;
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease-out;
+  }
+
+  .energy-wave {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 38%;
+    height: 38%;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 138, 87, 0.45);
+    animation: wavePulse 3.6s ease-out infinite;
+    pointer-events: none;
+  }
+
+  .wave-2 {
+    border-color: rgba(89, 195, 255, 0.4);
+    animation-delay: 1.8s;
+  }
+
+  @keyframes wavePulse {
+    0% { transform: scale(0.85); opacity: 0.85; }
+    100% { transform: scale(2.35); opacity: 0; }
+  }
+
+  /* Multi-depth Tilted Elliptical 3D Star-Rings */
+  .star-ring {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    border-radius: 50%;
+    pointer-events: none;
+    transform-style: preserve-3d;
+  }
+
+  .ring-depth-back {
+    width: 96%;
+    height: 96%;
+    border: 1.5px solid rgba(143, 124, 255, 0.28);
+    box-shadow: inset 0 0 42px rgba(89, 195, 255, 0.12);
+    transform: rotateX(64deg) rotateY(-16deg) translateZ(-30px);
+    animation: orbitTiltA 26s linear infinite;
+  }
+
+  .ring-depth-mid {
+    width: 78%;
+    height: 78%;
+    border: 2px dashed rgba(89, 195, 255, 0.42);
+    transform: rotateX(58deg) rotateY(18deg) translateZ(10px);
+    animation: orbitTiltB 20s linear infinite reverse;
+  }
+
+  .ring-depth-front {
+    width: 58%;
+    height: 58%;
+    border: 1.5px solid rgba(63, 224, 197, 0.42);
+    box-shadow: 0 0 24px rgba(63, 224, 197, 0.16);
+    transform: rotateX(70deg) rotateY(6deg) translateZ(34px);
+    animation: orbitTiltC 18s linear infinite;
+  }
+
+  @keyframes orbitTiltA {
+    from { transform: rotateX(64deg) rotateY(-16deg) rotateZ(0deg); }
+    to { transform: rotateX(64deg) rotateY(-16deg) rotateZ(360deg); }
+  }
+
+  @keyframes orbitTiltB {
+    from { transform: rotateX(58deg) rotateY(18deg) rotateZ(0deg); }
+    to { transform: rotateX(58deg) rotateY(18deg) rotateZ(360deg); }
+  }
+
+  @keyframes orbitTiltC {
+    from { transform: rotateX(70deg) rotateY(6deg) rotateZ(0deg); }
+    to { transform: rotateX(70deg) rotateY(6deg) rotateZ(360deg); }
+  }
+
+  .cockpit-beams {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    transform: translateZ(-10px);
+  }
+
+  /* Central Volumetric Energy Core: EdgeNova */
+  .core-capsule {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) translateZ(48px);
+    z-index: 6;
+    text-decoration: none;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .core-capsule:hover {
+    transform: translate(-50%, -50%) translateZ(64px) scale(1.05);
+  }
+
+  .core-halo {
+    position: absolute;
+    inset: -18px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, rgba(89, 195, 255, 0.55), rgba(255, 138, 87, 0.65), rgba(143, 124, 255, 0.5), rgba(89, 195, 255, 0.55));
+    filter: blur(16px);
+    opacity: 0.72;
+    animation: spinHalo 12s linear infinite;
+  }
+
+  @keyframes spinHalo {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .core-sphere {
+    position: relative;
+    width: 174px;
+    height: 174px;
+    border-radius: 50%;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+      radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.98) 0%, rgba(238, 246, 251, 0.94) 55%, rgba(255, 237, 229, 0.94) 100%);
+    border: 2px solid rgba(255, 138, 87, 0.78);
+    box-shadow:
+      0 24px 56px -10px rgba(255, 107, 61, 0.42),
+      0 0 36px rgba(89, 195, 255, 0.32),
+      inset 0 -10px 24px rgba(255, 138, 87, 0.14),
+      inset 0 8px 18px rgba(255, 255, 255, 0.95);
+  }
+
+  .core-emblem {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    object-fit: contain;
+    background: #ffffff;
+    padding: 3px;
+    box-shadow: 0 6px 14px rgba(14, 23, 48, 0.1);
+    margin-bottom: 5px;
+  }
+
+  .core-pill {
+    font-size: 0.62rem;
+    font-weight: 800;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--coral-orange), var(--coral-orange-deep));
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+    white-space: nowrap;
+  }
+
+  .core-title {
+    font-size: 1.18rem;
+    font-weight: 900;
+    color: var(--ink-primary);
+    line-height: 1.15;
+  }
+
+  .core-sub {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  /* 11 Peripheral Brand Satellites */
+  .orbit-sat {
+    position: absolute;
+    transform: translate(-50%, -50%) translateZ(22px);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid color-mix(in srgb, var(--sat-tint) 36%, rgba(255, 255, 255, 0.9));
+    box-shadow: 0 8px 20px -6px rgba(14, 23, 48, 0.12);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    z-index: 4;
+    white-space: nowrap;
+    animation: satFloat 5.2s ease-in-out infinite alternate;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .orbit-sat:hover {
+    z-index: 8;
+    color: var(--ink-primary);
+    transform: translate(-50%, -50%) translateZ(40px) scale(1.1);
+    box-shadow: 0 12px 28px -6px color-mix(in srgb, var(--sat-tint) 42%, transparent);
+  }
+
+  .os-img {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    object-fit: contain;
+    background: #fff;
+  }
+
+  @keyframes satFloat {
+    0% { margin-top: 0; }
+    100% { margin-top: -6px; }
+  }
+
+  /* Foreground 3D HUD Telemetry Chips */
+  .hud-chip {
+    position: absolute;
+    padding: 8px 14px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    z-index: 7;
+    transform: translateZ(58px);
+  }
+
+  .hud-top-right {
+    top: 2%;
+    right: 0;
+  }
+
+  .hud-bottom-left {
+    bottom: 2%;
+    left: 0;
+  }
+
+  .hud-k {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: var(--digital-violet-deep);
+    letter-spacing: 0.08em;
+  }
+
+  .hud-v {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  /* Mobile Adaptation (< 640px): Clean Vertical Core + Rack */
+  .mobile-sat-rack {
+    display: none;
+    width: 100%;
+  }
+
+  @media (max-width: 639px) {
+    .cockpit-3d-rig {
+      width: min(100%, 272px);
+      aspect-ratio: 1 / 0.92;
+    }
+    .orbit-sat,
+    .cockpit-beams,
+    .hud-chip {
+      display: none;
+    }
+    .core-sphere {
+      width: 158px;
+      height: 158px;
+    }
+    .mobile-sat-rack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(89, 195, 255, 0.24);
+    }
+    .msr-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .msr-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .msr-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(14, 23, 48, 0.08);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+    .msr-chip img {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      object-fit: contain;
+    }
+    .hero-tech-search {
+      padding: 5px 5px 5px 12px;
+    }
+    .hts-btn {
+      padding: 8px 12px;
+      font-size: 0.8rem;
+    }
+    .hero-cta-row .btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const rig = document.getElementById('cockpit-3d-rig');
+    if (rig && !reduced && window.innerWidth >= 1040) {
+      rig.addEventListener('mousemove', (e) => {
+        const rect = rig.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        rig.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 16}deg)`;
+      });
+      rig.addEventListener('mouseleave', () => {
+        rig.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+    }
+
+    const canvas = document.getElementById('hero-particle-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let w = 0, h = 0;
+    const resize = () => {
+      const host = canvas.parentElement;
+      w = canvas.width = (host && host.clientWidth) ? host.clientWidth : window.innerWidth;
+      h = canvas.height = (host && host.clientHeight) ? host.clientHeight : 640;
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const count = window.innerWidth < 768 ? 24 : 52;
+    const nodes = Array.from({ length: count }, (_, idx) => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      r: 1.6 + Math.random() * 2.2,
+      color: idx % 4 === 0 ? 'rgba(255, 138, 87, 0.42)' : idx % 2 === 0 ? 'rgba(143, 124, 255, 0.4)' : 'rgba(89, 195, 255, 0.45)',
+    }));
+
+    const drawFrame = (animate) => {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        if (animate) {
+          a.x += a.vx;
+          a.y += a.vy;
+          if (a.x < 0 || a.x > w) a.vx *= -1;
+          if (a.y < 0 || a.y > h) a.vy *= -1;
+        }
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fillStyle = a.color;
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < 135) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(89, 195, 255, ${0.18 * (1 - dist / 135)})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      if (animate) requestAnimationFrame(() => drawFrame(true));
+    };
+    drawFrame(!reduced);
+  })();
+</script>

@@ -1,0 +1,60 @@
+keyword,category,intent,target_url,page_type,internal_link_direction,priority
+机场推荐,核心主关键词,商业调查/总览,/airport-recommendation/,一级支柱页,→ 品牌档案 → 机场对比 → Clash教程,P0
+2026机场推荐,核心主关键词,时效性选型,/,首页,→ /airport-recommendation/ → /brands/bianyuanjiedian/,P0
+2027机场推荐,核心主关键词,跨年度选型,/airport-recommendation/,一级支柱页,→ /brands/ → /plans/,P0
+机场推荐排行榜,核心主关键词,榜单对比,/#dual-ranking,首页双轨榜单,→ /brands/bianyuanjiedian/ → /brands/,P0
+机场推荐排名,核心主关键词,榜单检索,/#dual-ranking,首页双轨榜单,→ /airport-recommendation/ → /brands/,P0
+机场推荐网站,核心主关键词,平台导航,/,首页,→ /airport-recommendation/ → /brands/,P0
+机场推荐指南,核心主关键词,系统选购,/airport-recommendation/,一级支柱页,→ /articles/airport-plans-comparison-guide/,P0
+好用的机场推荐,高转化关键词,省心体验,/topics/easy-to-use-airport/,专题页,→ /brands/bianyuanjiedian/ → /articles/clash-subscription-import/,P0
+稳定机场推荐,高转化关键词,长期可用性,/topics/stable-airport/,专题页,→ /articles/stable-airport-guide/ → /brands/bianyuanjiedian/,P0
+高速机场推荐,高转化关键词,低延迟高速,/topics/high-speed-airport/,专题页,→ /articles/high-speed-airport-guide/ → /articles/iplc-vs-iepl-guide/,P0
+靠谱机场推荐,高转化关键词,风险规避,/articles/stable-airport-guide/,深度指南,→ /airport-recommendation/ → /brands/,P0
+性价比机场推荐,高转化关键词,价格与流量价值,/topics/cost-effective-airport/,专题页,→ /articles/cost-effective-airport-guide/ → /plans/,P0
+便宜机场推荐,高转化关键词,入门预算,/articles/budget-airport-guide/,选购指南,→ /articles/monthly-vs-annual-plans/ → /plans/,P1
+长期稳定机场推荐,高转化关键词,长期使用,/articles/stable-airport-guide/,深度指南,→ /articles/monthly-vs-annual-plans/ → /brands/bianyuanjiedian/,P1
+新手机场推荐,高转化关键词,入门首购,/articles/airport-beginner-checklist/,选购指南,→ /brands/bianyuanjiedian/ → /articles/clash-verge-rev-guide/,P0
+值得购买的机场,高转化关键词,购买决策,/airport-recommendation/,一级支柱页,→ /plans/ → /brands/,P1
+机场套餐推荐,高转化关键词,套餐选择,/plans/,对比中心,→ /articles/airport-plans-comparison-guide/ → /articles/monthly-vs-annual-plans/,P1
+边缘节点机场,品牌推荐关键词,品牌查询,/brands/bianyuanjiedian/,主推品牌档案,→ /airport-recommendation/ → /articles/clash-verge-rev-guide/,P0
+边缘节点评测,品牌推荐关键词,品牌深度评测,/brands/bianyuanjiedian/,主推品牌评测,→ /plans/ → /articles/clash-subscription-import/,P0
+极连云机场,品牌推荐关键词,品牌档案,/brands/jilianyun/,品牌档案,→ /brands/ → /plans/,P1
+光年梯机场,品牌推荐关键词,品牌档案,/brands/guangnianti/,品牌档案,→ /brands/ → /plans/,P1
+速界机场,品牌推荐关键词,品牌档案,/brands/sujie/,品牌档案,→ /brands/ → /plans/,P1
+快狸机场,品牌推荐关键词,品牌档案,/brands/kuaili/,品牌档案,→ /brands/ → /plans/,P1
+可信云机场,品牌推荐关键词,品牌档案,/brands/kexinyun/,品牌档案,→ /brands/ → /plans/,P1
+云界线机场,品牌推荐关键词,品牌档案,/brands/yunjiexian/,品牌档案,→ /brands/ → /plans/,P1
+大佬云机场,品牌推荐关键词,品牌档案,/brands/dalaoyun/,品牌档案,→ /brands/ → /plans/,P1
+环球梯机场,品牌推荐关键词,品牌档案,/brands/huanqiuti/,品牌档案,→ /brands/ → /plans/,P1
+闪电鼠机场,品牌推荐关键词,品牌档案,/brands/shandianshu/,品牌档案,→ /brands/ → /plans/,P1
+榴莲云机场,品牌推荐关键词,品牌档案,/brands/liulianyun/,品牌档案,→ /brands/ → /plans/,P1
+神行加速机场,品牌推荐关键词,品牌档案,/brands/shenxing/,品牌档案,→ /brands/ → /plans/,P1
+Clash机场推荐,技术及使用关键词,客户端匹配,/topics/clash-airport/,专题页,→ /articles/clash-airport-guide/ → /brands/bianyuanjiedian/,P0
+Clash订阅推荐,技术及使用关键词,订阅兼容,/articles/clash-airport-guide/,技术专题,→ /articles/clash-subscription-import/ → /brands/,P1
+Clash机场使用教程,技术及使用关键词,实操教程,/articles/clash-usage-guide/,使用教程,→ /articles/clash-verge-rev-guide/ → /articles/clash-rule-mode-guide/,P0
+Clash Verge Rev机场订阅,技术及使用关键词,桌面端教程,/articles/clash-verge-rev-guide/,使用教程,→ /articles/clash-subscription-import/ → /articles/clash-tun-mode-guide/,P0
+Mihomo机场配置,技术及使用关键词,内核配置,/articles/mihomo-core-guide/,使用教程,→ /articles/clash-rule-mode-guide/ → /articles/clash-tun-mode-guide/,P1
+Shadowrocket机场推荐,技术及使用关键词,iOS客户端,/articles/shadowrocket-vs-clash/,使用教程,→ /brands/bianyuanjiedian/ → /airport-recommendation/,P1
+小火箭机场订阅,技术及使用关键词,iOS配置,/articles/shadowrocket-vs-clash/,使用教程,→ /articles/clash-subscription-import/,P1
+机场订阅导入,技术及使用关键词,导入操作,/articles/clash-subscription-import/,使用教程,→ /articles/subscription-update-failed-fix/ → /clash/,P0
+机场节点切换,技术及使用关键词,策略组使用,/articles/clash-node-selection-guide/,使用教程,→ /articles/node-latency-explained/,P1
+机场节点延迟,技术及使用关键词,延迟原理,/articles/node-latency-explained/,技术专题,→ /articles/node-timeout-troubleshooting/,P1
+机场连接失败,技术及使用关键词,故障排查,/articles/clash-connected-no-internet/,故障排查,→ /articles/node-timeout-troubleshooting/ → /articles/dns-troubleshooting-guide/,P1
+机场订阅更新失败,技术及使用关键词,故障排查,/articles/subscription-update-failed-fix/,故障排查,→ /articles/clash-subscription-import/,P1
+机场流量倍率,技术及使用关键词,倍率计算,/articles/cost-effective-airport-guide/,对比分析,→ /articles/airport-plans-comparison-guide/ → /plans/,P1
+机场IPLC线路,技术及使用关键词,线路知识,/articles/iplc-vs-iepl-guide/,技术专题,→ /topics/iplc-airport/ → /articles/dedicated-line-airport-guide/,P1
+机场IEPL线路,技术及使用关键词,线路知识,/articles/iplc-vs-iepl-guide/,技术专题,→ /topics/iplc-airport/,P1
+机场BGP线路,技术及使用关键词,线路知识,/articles/high-speed-airport-guide/,技术专题,→ /articles/iplc-vs-iepl-guide/,P1
+2026年机场应该怎么选择？,长尾问题关键词,选购决策,/airport-recommendation/,一级支柱页,→ /articles/airport-beginner-checklist/,P1
+2027年机场推荐有哪些？,长尾问题关键词,品牌列表,/airport-recommendation/,一级支柱页,→ /brands/,P1
+什么样的机场比较稳定？,长尾问题关键词,稳定性判断,/articles/stable-airport-guide/,深度指南,→ /topics/stable-airport/,P1
+IPLC机场和普通机场有什么区别？,长尾问题关键词,线路对比,/articles/iplc-vs-iepl-guide/,对比分析,→ /topics/iplc-airport/,P1
+机场月付和年付怎么选择？,长尾问题关键词,周期对比,/articles/monthly-vs-annual-plans/,对比分析,→ /plans/,P1
+机场流量倍率是什么意思？,长尾问题关键词,倍率科普,/articles/cost-effective-airport-guide/,对比分析,→ /articles/high-traffic-airport-guide/,P1
+如何判断机场线路质量？,长尾问题关键词,质量评估,/articles/high-speed-airport-guide/,深度指南,→ /articles/node-latency-explained/,P1
+机场订阅链接怎么导入Clash？,长尾问题关键词,实操步骤,/articles/clash-subscription-import/,使用教程,→ /articles/clash-verge-rev-guide/,P1
+机场节点延迟高如何处理？,长尾问题关键词,故障处理,/articles/node-timeout-troubleshooting/,故障排查,→ /articles/node-latency-explained/,P1
+机场突然无法连接怎么办？,长尾问题关键词,故障处理,/articles/node-timeout-troubleshooting/,故障排查,→ /articles/clash-connected-no-internet/,P1
+多设备使用机场需要注意什么？,长尾问题关键词,多端协同,/articles/high-traffic-airport-guide/,对比分析,→ /articles/shadowrocket-vs-clash/,P2
+机场套餐流量如何计算？,长尾问题关键词,流量核算,/articles/airport-plans-comparison-guide/,对比分析,→ /plans/,P2
+机场如何选择适合自己的套餐？,长尾问题关键词,套餐决策,/plans/,对比中心,→ /articles/airport-plans-comparison-guide/,P2
