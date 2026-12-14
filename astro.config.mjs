@@ -6,7 +6,7 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/404'),
+      filter: (page) => !page.includes('/404') && !page.includes('/search'),
       changefreq: 'weekly',
       priority: 0.7,
       lastmod: new Date('2026-12-14'),

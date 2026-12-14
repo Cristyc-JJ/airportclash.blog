@@ -116,6 +116,7 @@ for (const file of htmlFiles) {
 // Required technical SEO files
 const requiredFiles = [
   'robots.txt',
+  'sitemap.xml',
   'sitemap-index.xml',
   'rss.xml',
   'pagefind/pagefind-ui.js',
