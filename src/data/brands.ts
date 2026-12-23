@@ -31,6 +31,7 @@ export interface BrandProfile {
   limitations: string[];
   faq: BrandFaqItem[];
   registerUrl: string;
+  registerUrls?: string[];
   dataSource: string;
   verifiedAt: string;
 }
@@ -81,9 +82,14 @@ export const BRANDS: BrandProfile[] = [
         a: '不是。边缘节点是本站唯一的重点商业主推品牌，排名顺序代表收录与推荐合作顺序，不代表全网客观测速第一，实际体验取决于您所在地区的运营商与本地网络环境。',
       },
     ],
-    registerUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    registerUrl: 'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    registerUrls: [
+      'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9',
+      'https://vip03.edgenovaaff.cc/#/register?code=WWiIvxL9',
+      'https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    ],
     dataSource: '品牌官网公开注册页与本站人工核验记录',
-    verifiedAt: '2026-12-14',
+    verifiedAt: '2026-12-23',
   },
   {
     order: 2,
